@@ -1,12 +1,12 @@
 # Putting the site online
 
-Nothing here has been done yet. It needs three accounts that belong to you: GitHub, Neon and Render. The free plans are enough.
+The code is on GitHub. The database and the live site are not set up yet. They need a Neon account and a Render account, and the free plans are enough.
 
-This computer has no Docker, so the live image has never been built here. A check on GitHub called `live-image` builds it, starts it and opens the pages. Wait for that check to pass before using Render.
+This computer has no Docker, so the live image has never been built here. A check on GitHub called `live-image` builds it, starts it and opens the pages. It passed on 25 December 2026.
 
 ## Steps
 
-1. **GitHub.** Put this folder in a new public repository. Wait for both checks, `server` and `live-image`, to pass on the Actions tab.
+1. **GitHub.** Done: https://github.com/seidumohammed/pot-and-plenty. After each push, wait for both checks, `server` and `live-image`, to pass on the Actions tab.
 2. **Neon.** Create a project called `pot-and-plenty` in Frankfurt. Copy its connection address with connection pooling switched off. The address contains a password, so keep it out of chat, screenshots and files.
 3. **Render.** Choose New, then Blueprint, and pick the repository. When Render asks for `DATABASE_URL`, paste the Neon address there.
 4. **Wait for the first start.** It creates the tables and adds the 40 recipes.
