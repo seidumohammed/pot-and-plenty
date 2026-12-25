@@ -1,6 +1,7 @@
 """Saving recipes: ingredient lines, page addresses and search words."""
 
 import re
+import secrets
 
 from sqlalchemy import select
 
@@ -41,8 +42,40 @@ def free_slug(db, title):
     return slug
 
 
+def private_slug(title):
+    """Make an address for a household's own recipe.
+
+    The random ending stops the address from showing whether another
+    household has a recipe with the same name.
+    """
+    words = re.findall(r"[a-z0-9]+", plain(title))
+    base = "-".join(words)[:80].strip("-") or "recipe"
+    return f"{base}-{secrets.token_hex(4)}"
+
+
+def copy_recipe(recipe, household_id):
+    """Copy a sample recipe, so the household can change it."""
+    names = ("title", "summary", "cuisine", "minutes", "servings")
+    copy = Recipe(
+        slug=private_slug(recipe.title),
+        household_id=household_id,
+        measures=recipe.measures,
+        method=recipe.method,
+        **{name: getattr(recipe, name) for name in names},
+    )
+    for line in recipe.lines:
+        new = IngredientLine(position=line.position)
+        new.store(line.reading())
+        copy.lines.append(new)
+    return copy
+
+
 def save(db, recipe):
-    """Save the recipe and refresh the words it is found by."""
+    """Save the recipe and refresh the words it is found by.
+
+    Setting the words changes the recipe's own row every time, so the
+    version number goes up even when only an ingredient changed.
+    """
     recipe.search = search_words(recipe)
     db.add(recipe)
     db.commit()

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_form.html" import token %}
+{% block title %}Join a household | Pot &amp; Plenty{% endblock %}
+{% block main %}
+{% if here %}
+<h1>You are already in {{ household.name }}</h1>
+<p class="lead">Send this link to the person you want to invite.</p>
+<p><a href="{{ url_for('household.show') }}">Back to your household</a></p>
+{% elif not alone %}
+<h1>Leave your household first</h1>
+<p class="lead">You can be in one household at a time. You share {{ current_user.household.name }} with other people. Leave it, then open this link again.</p>
+<p><a href="{{ url_for('household.show') }}">Go to your household</a></p>
+{% else %}
+<h1>Join {{ household.name }}?</h1>
+<p class="lead">Your own recipes come with you, and everyone there will see them. {{ current_user.household.name }} will be closed.</p>
+<form method="post">
+  {{ token() }}
+  <button type="submit">Join household</button>
+  <a class="cancel" href="{{ url_for('recipes.index') }}">Not now</a>
+</form>
+{% endif %}
+{% endblock %}

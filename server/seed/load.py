@@ -55,7 +55,8 @@ def sample_recipes():
 
 def load(db):
     """Add the missing recipes. Return how many were added."""
-    present = set(db.scalars(select(Recipe.title)))
+    samples = select(Recipe.title).where(Recipe.household_id.is_(None))
+    present = set(db.scalars(samples))
     added = 0
     for values in sample_recipes():
         if values["title"] in present:

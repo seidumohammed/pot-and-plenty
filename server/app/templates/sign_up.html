@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "_form.html" import row %}
+{% block title %}Create an account | Pot &amp; Plenty{% endblock %}
+{% block main %}
+<h1>Start your household</h1>
+<p class="lead">Add your own recipes, then invite the people you cook with. Only they will see what you add.</p>
+<form class="panel narrow" method="post" novalidate>
+  {{ form.hidden_tag() }}
+  {{ row(form.name, maxlength=60, autocomplete="name") }}
+  {{ row(form.email, type="email", maxlength=254, autocomplete="email") }}
+  {{ row(form.password, maxlength=128, autocomplete="new-password") }}
+  {{ row(form.household, maxlength=60) }}
+  <button type="submit">Create account</button>
+</form>
+<p>Have an account? <a href="{{ url_for('accounts.sign_in') }}">Sign in</a>. Were you invited? Open the link you were sent instead.</p>
+{% endblock %}

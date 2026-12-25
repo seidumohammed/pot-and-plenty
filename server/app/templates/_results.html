@@ -6,9 +6,9 @@
   {% for recipe in recipes %}
   <li>
     <a href="{{ url_for('recipes.show', slug=recipe.slug) }}">{{ recipe.title }}</a>
-    {% if config.ALLOW_EDITING and recipe.id in to_check %}<span class="tag">Check</span>{% endif %}
+    {% if recipe.id in to_check %}<span class="tag">Check</span>{% endif %}
     <p>{{ recipe.summary }}</p>
-    <p class="facts">{{ recipe.cuisine }}, {{ recipe.minutes }} minutes</p>
+    <p class="facts">{{ recipe.cuisine }}, {{ recipe.minutes }} minutes{% if recipe.household_id %}, <b>your household's</b>{% endif %}</p>
   </li>
   {% endfor %}
 </ul>

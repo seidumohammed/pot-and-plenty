@@ -1,22 +1,27 @@
 """Pages for finding, reading, adding and correcting recipes."""
 
 from fractions import Fraction
-from functools import wraps
 
 from flask import (
     Blueprint,
     abort,
-    current_app,
     flash,
     redirect,
     render_template,
     request,
     url_for,
 )
+from flask_login import current_user
 from flask_wtf import FlaskForm
-from sqlalchemy import select
 from sqlalchemy.orm import selectinload
-from wtforms import IntegerField, RadioField, StringField, TextAreaField
+from sqlalchemy.orm.exc import StaleDataError
+from wtforms import (
+    HiddenField,
+    IntegerField,
+    RadioField,
+    StringField,
+    TextAreaField,
+)
 from wtforms.fields.choices import SelectChoice
 from wtforms.validators import (
     DataRequired,
@@ -30,6 +35,7 @@ from kitchen.scale import show as show_item
 from kitchen.units import METRIC, US
 
 from . import saving
+from .access import members_only, own_recipes, visible_recipes
 from .db import session
 from .models import Recipe
 from .reader import LONGEST_PASTE, check_lines
@@ -40,24 +46,14 @@ MOST_SERVINGS = 50
 bp = Blueprint("recipes", __name__)
 
 
-def editing_only(view):
-    """Hide a page unless adding and changing recipes is allowed."""
-
-    @wraps(view)
-    def guarded(*args, **kwargs):
-        if not current_app.config["ALLOW_EDITING"]:
-            abort(404)
-        return view(*args, **kwargs)
-
-    return guarded
-
-
 def _strip(value):
     return value.strip() if value else value
 
 
 class RecipeForm(FlaskForm):
     """Everything about a recipe that a person types."""
+
+    version = HiddenField()
 
     title = StringField(
         "Name", [DataRequired("Give it a name."), Length(max=80)], [_strip]
@@ -108,12 +104,9 @@ class RecipeForm(FlaskForm):
     )
 
 
-def _get_recipe(slug):
-    query = (
-        select(Recipe)
-        .where(Recipe.slug == slug)
-        .options(selectinload(Recipe.lines))
-    )
+def _get_recipe(slug, among):
+    query = among.where(Recipe.slug == slug)
+    query = query.options(selectinload(Recipe.lines))
     return session().scalar(query) or abort(404)
 
 
@@ -125,8 +118,8 @@ def index():
     cuisine = request.args.get("cuisine", "")
     quick = request.args.get("quick") == "1"
     values = {
-        "recipes": find_recipes(db, words, cuisine, quick),
-        "to_check": recipes_to_check(db),
+        "recipes": find_recipes(db, visible_recipes(), words, cuisine, quick),
+        "to_check": recipes_to_check(db, visible_recipes()),
         "words": words,
         "cuisine": cuisine,
         "quick": quick,
@@ -134,7 +127,9 @@ def index():
     # HTMX asks for the results alone. A normal visit gets the page.
     if request.headers.get("HX-Target") == "results":
         return render_template("_results.html", **values)
-    return render_template("index.html", cuisines=cuisines(db), **values)
+    return render_template(
+        "index.html", cuisines=cuisines(db, visible_recipes()), **values
+    )
 
 
 def _wanted_servings(recipe):
@@ -148,7 +143,7 @@ def _wanted_servings(recipe):
 @bp.get("/recipes/<slug>")
 def show(slug):
     """Show a recipe for the number of people asked for."""
-    recipe = _get_recipe(slug)
+    recipe = _get_recipe(slug, visible_recipes())
     serves = _wanted_servings(recipe)
     factor = Fraction(serves, recipe.servings)
     values = {
@@ -186,36 +181,59 @@ def _after_saving(recipe):
 
 
 @bp.route("/recipes/new", methods=["GET", "POST"])
-@editing_only
+@members_only
 def new():
     """Add a recipe."""
     form = RecipeForm()
     if form.validate_on_submit():
-        slug = saving.free_slug(session(), form.title.data)
-        return _save_form(form, Recipe(slug=slug))
+        slug = saving.private_slug(form.title.data)
+        home = current_user.household_id
+        return _save_form(form, Recipe(slug=slug, household_id=home))
     status = 422 if form.errors else 200
     return render_template("edit.html", form=form, recipe=None), status
 
 
 @bp.route("/recipes/<slug>/edit", methods=["GET", "POST"])
-@editing_only
+@members_only
 def edit(slug):
     """Change a recipe. Its page address stays the same."""
-    recipe = _get_recipe(slug)
-    form = RecipeForm(obj=recipe)
+    recipe = _get_recipe(slug, own_recipes())
+    form, conflict = RecipeForm(obj=recipe), False
     if form.validate_on_submit():
-        return _save_form(form, recipe)
+        try:
+            if form.version.data == str(recipe.version):
+                return _save_form(form, recipe)
+        except StaleDataError:
+            # Somebody saved between our check and our own save.
+            session().rollback()
+            recipe = _get_recipe(slug, own_recipes())
+        conflict = True
+        # Saving again now means they have seen the warning.
+        form.version.data = str(recipe.version)
     if not form.is_submitted():
         form.ingredients.data = "\n".join(x.text for x in recipe.lines)
-    status = 422 if form.errors else 200
-    return render_template("edit.html", form=form, recipe=recipe), status
+    status = 409 if conflict else 422 if form.errors else 200
+    return render_template(
+        "edit.html", form=form, recipe=recipe, conflict=conflict
+    ), status
+
+
+@bp.post("/recipes/<slug>/copy")
+@members_only
+def copy(slug):
+    """Copy a sample recipe into the household, ready to change."""
+    recipe = _get_recipe(slug, visible_recipes())
+    own = saving.copy_recipe(recipe, current_user.household_id)
+    saving.save(session(), own)
+    flash("This copy belongs to your household. Change what you like.")
+    return redirect(url_for(".edit", slug=own.slug), 303)
 
 
 @bp.route("/recipes/<slug>/check", methods=["GET", "POST"])
-@editing_only
+@members_only
 def check(slug):
     """Settle the lines we could not read."""
-    recipe = _get_recipe(slug)
+    recipe = _get_recipe(slug, own_recipes())
     unclear = [line for line in recipe.lines if line.status == ASK]
     if not unclear:
         return redirect(url_for(".show", slug=slug), 303)
@@ -241,10 +259,10 @@ def check(slug):
 
 
 @bp.route("/recipes/<slug>/delete", methods=["GET", "POST"])
-@editing_only
+@members_only
 def delete(slug):
     """Ask first, then delete a recipe for good."""
-    recipe = _get_recipe(slug)
+    recipe = _get_recipe(slug, own_recipes())
     form = FlaskForm()
     if form.validate_on_submit():
         db = session()

@@ -1,11 +1,19 @@
 {% extends "base.html" %}
+{% from "_form.html" import token %}
 {% block title %}{{ recipe.title }} | Pot &amp; Plenty{% endblock %}
 {% block description %}{{ recipe.summary }}{% endblock %}
 {% block main %}
 <h1>{{ recipe.title }}</h1>
 <p class="lead">{{ recipe.summary }}</p>
 <p class="facts">{{ recipe.cuisine }}, {{ recipe.minutes }} minutes
-  {%- if config.ALLOW_EDITING %}. <a href="{{ url_for('recipes.edit', slug=recipe.slug) }}">Edit recipe</a>{% endif %}</p>
+  {%- if current_user.is_authenticated and recipe.household_id == current_user.household_id %}. <a href="{{ url_for('recipes.edit', slug=recipe.slug) }}">Edit recipe</a>{% endif %}</p>
+{% if current_user.is_authenticated and not recipe.household_id %}
+<form class="copy" method="post" action="{{ url_for('recipes.copy', slug=recipe.slug) }}">
+  {{ token() }}
+  <button class="plain" type="submit">Make our own copy</button>
+  <span>This is a sample recipe. Copy it to change it.</span>
+</form>
+{% endif %}
 <div class="desk recipe">
   <section id="ingredients" class="panel" aria-labelledby="ingredients-title">
   {% include "_ingredients.html" %}

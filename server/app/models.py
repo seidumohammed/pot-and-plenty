@@ -1,10 +1,13 @@
 """The database tables."""
 
+import secrets
 from datetime import datetime
 from fractions import Fraction
 
+from flask_login import UserMixin
 from sqlalchemy import (
     CheckConstraint,
+    DateTime,
     ForeignKey,
     Index,
     String,
@@ -12,6 +15,7 @@ from sqlalchemy import (
     TypeDecorator,
     UniqueConstraint,
     func,
+    text,
 )
 from sqlalchemy.dialects.postgresql import TSVECTOR
 from sqlalchemy.orm import (
@@ -44,6 +48,86 @@ class Base(DeclarativeBase):
     """The parent of every table."""
 
 
+def _moment(**options):
+    return mapped_column(DateTime(timezone=True), **options)
+
+
+class Household(Base):
+    """People who share recipes. Nobody else can see them."""
+
+    __tablename__ = "household"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(60))
+    created_at: Mapped[datetime] = _moment(server_default=func.now())
+
+
+class Member(UserMixin, Base):
+    """A person with an account, in one household at a time."""
+
+    __tablename__ = "member"
+    __table_args__ = (
+        CheckConstraint("email = lower(email)", "email_lower"),
+        CheckConstraint("role IN ('owner', 'member')", "role_known"),
+        Index(
+            "one_owner",
+            "household_id",
+            unique=True,
+            postgresql_where=text("role = 'owner'"),
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    household_id: Mapped[int] = mapped_column(
+        ForeignKey("household.id"), index=True
+    )
+    role: Mapped[str] = mapped_column(String(10))
+    name: Mapped[str] = mapped_column(String(60))
+    email: Mapped[str] = mapped_column(String(254), unique=True)
+    password_hash: Mapped[str] = mapped_column(String(200))
+    # Part of the sign-in cookie. A new key ends every old session.
+    session_key: Mapped[str] = mapped_column(
+        String(32), default=lambda: secrets.token_hex(16)
+    )
+    created_at: Mapped[datetime] = _moment(server_default=func.now())
+    household: Mapped[Household] = relationship()
+
+    @property
+    def is_owner(self):
+        """Say whether this person may invite and remove people."""
+        return self.role == "owner"
+
+    def get_id(self):
+        """Return what the sign-in cookie remembers."""
+        return f"{self.id}:{self.session_key}"
+
+
+class Invitation(Base):
+    """A link that lets one person join. We keep only its hash."""
+
+    __tablename__ = "invitation"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    household_id: Mapped[int] = mapped_column(
+        ForeignKey("household.id", ondelete="CASCADE"), index=True
+    )
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    expires_at: Mapped[datetime] = _moment()
+    used_at: Mapped[datetime | None] = _moment()
+    household: Mapped[Household] = relationship()
+
+
+class SignInAttempt(Base):
+    """A try at signing in, kept for a few minutes to slow guessing."""
+
+    __tablename__ = "sign_in_attempt"
+    __table_args__ = (Index("attempt_search", "email_hash", "at"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    email_hash: Mapped[str] = mapped_column(String(64))
+    at: Mapped[datetime] = _moment()
+
+
 class Recipe(Base):
     """A dish, its method and how many people it serves."""
 
@@ -56,6 +140,12 @@ class Recipe(Base):
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    # Empty for the sample recipes, which everybody can read.
+    household_id: Mapped[int | None] = mapped_column(
+        ForeignKey("household.id", ondelete="CASCADE"), index=True
+    )
+    # Goes up with each save, so two people cannot overwrite each other.
+    version: Mapped[int] = mapped_column()
     slug: Mapped[str] = mapped_column(String(100), unique=True)
     title: Mapped[str] = mapped_column(String(80))
     summary: Mapped[str] = mapped_column(String(200))
@@ -74,6 +164,7 @@ class Recipe(Base):
         cascade="all, delete-orphan",
         back_populates="recipe",
     )
+    __mapper_args__ = {"version_id_col": version}
 
     @property
     def steps(self):

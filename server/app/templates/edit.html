@@ -1,16 +1,11 @@
 {% extends "base.html" %}
+{% from "_form.html" import row %}
 {% set heading = "Edit " ~ recipe.title if recipe else "Add a recipe" %}
 {% block title %}{{ heading }} | Pot &amp; Plenty{% endblock %}
-{% macro row(field) %}
-<div class="row">
-  {{ field.label }}
-  {{ field(**dict(kwargs, **({"aria-invalid": "true", "aria-describedby": field.id ~ "-error"} if field.errors else {}))) }}
-  {% if field.errors %}<p class="error" id="{{ field.id }}-error">{{ field.errors[0] }}</p>{% endif %}
-</div>
-{% endmacro %}
 {% block main %}
 <h1>{{ heading }}</h1>
 {% if form.errors %}<p class="error" role="alert">Please fix the marked boxes. Nothing has been saved yet.</p>{% endif %}
+{% if conflict %}<p class="error" role="alert">Somebody else saved this recipe while you were typing. Your text is still below and is not saved. <a href="{{ url_for('recipes.show', slug=recipe.slug) }}" target="_blank" rel="noopener">See their version in a new tab</a>, or press Save to replace it.</p>{% endif %}
 <form class="panel edit" method="post" novalidate>
   {{ form.hidden_tag() }}
   {{ row(form.title, maxlength=80) }}

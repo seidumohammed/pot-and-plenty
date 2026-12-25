@@ -54,7 +54,10 @@ jobs:
           site
       - run: curl --fail --silent --retry 30 --retry-delay 2 --retry-connrefused http://localhost:10000/healthz
       - run: curl --fail --silent http://localhost:10000/ | grep "40 recipes"
-      - name: Nobody can add recipes
-        run: test "$(curl --silent -o /dev/null -w '%{http_code}' http://localhost:10000/recipes/new)" = 404
+      - name: Accounts and adding recipes are closed
+        run: |
+          for page in recipes/new sign-up sign-in; do
+            test "$(curl --silent -o /dev/null -w '%{http_code}' "http://localhost:10000/$page")" = 404
+          done
       - if: failure()
         run: docker logs site

@@ -6,19 +6,24 @@ A meal planner that turns a week of recipes into one shopping list. You choose m
 
 It is a portfolio project. The households are made up.
 
-**Status:** stages 1 and 2 of 7 are built: the ingredient reader and the recipes. Accounts, the week plan and the shopping list come later. See [PLAN.md](PLAN.md). How it was put online is in [docs/go-live.md](docs/go-live.md).
+**Status:** stages 1 to 3 of 7 are built: the ingredient reader, the recipes, and accounts with households. The week plan and the shopping list come later. See [PLAN.md](PLAN.md). How it was put online is in [docs/go-live.md](docs/go-live.md).
 
 ## What works now
 
 - 40 original recipes, with search by dish, cuisine or ingredient. "Eggplant" finds aubergine
 - Change how many people are eating, and every amount changes with it
-- Add, correct and delete recipes, on your own computer only until accounts exist
+- Accounts and households. The recipes you add are seen only by the people you share a household with
+- Invitation links that work once, for seven days
+- Add, correct and delete your household's recipes, or copy a sample and change it
+- A warning when two people edit the same recipe, so nobody's work is lost
 - A page where you paste a recipe's ingredients
 - Each line is split into an amount, a unit and a food
 - Weights in grams for common foods, marked "about" when a typical weight was used
 - Metric and US cups
 - A line that is not clear is marked for you to check, never guessed in silence
 - 280 foods with their other names, and 219 USDA weights covering 182 of them
+
+The live site keeps accounts closed, so visitors there can read recipes but not add them.
 
 It read 100 of 100 locked test lines correctly. [docs/accuracy.md](docs/accuracy.md) explains why real recipes will be harder.
 
@@ -27,7 +32,7 @@ It read 100 of 100 locked test lines correctly. [docs/accuracy.md](docs/accuracy
 | Folder | What is in it |
 |---|---|
 | `server/kitchen` | The reader, units, foods and weights. It does not use Flask |
-| `server/app` | The Flask app: pages, forms, search and tables |
+| `server/app` | The Flask app: pages, forms, search, tables, and the rules for who sees what (`access.py`) |
 | `server/migrations` | Changes to the database tables, in order |
 | `server/seed` | The 40 recipes and the script that loads them |
 | `scripts` | Creates the local databases |

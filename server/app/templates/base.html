@@ -17,13 +17,18 @@
     <nav aria-label="Main">
       <a href="{{ url_for('recipes.index') }}"{% if request.blueprint == "recipes" %} aria-current="true"{% endif %}>Recipes</a>
       <a href="{{ url_for('reader.read') }}"{% if request.blueprint == "reader" %} aria-current="true"{% endif %}>Read ingredients</a>
+      {% if current_user.is_authenticated %}
+      <a href="{{ url_for('household.show') }}"{% if request.blueprint == "household" %} aria-current="true"{% endif %}>Household</a>
+      {% elif config.ALLOW_ACCOUNTS %}
+      <a href="{{ url_for('accounts.sign_in') }}"{% if request.blueprint == "accounts" %} aria-current="true"{% endif %}>Sign in</a>
+      {% endif %}
     </nav>
   </header>
   <main id="main">
     {% for message in get_flashed_messages() %}<p class="flash" role="status">{{ message }}</p>{% endfor %}
     {% block main %}{% endblock %}</main>
   <footer>
-    <p>A portfolio project. {% if not config.ALLOW_EDITING %}Nothing you type here is saved.{% else %}Editing is on for this computer.{% endif %}</p>
+    <p>A portfolio project. {% if not config.ALLOW_ACCOUNTS %}Nothing you type here is saved.{% elif current_user.is_authenticated %}Only your household sees the recipes you add.{% endif %}</p>
     <p>Typical weights come from <a href="https://fdc.nal.usda.gov/">USDA FoodData Central</a>.
       This site does not check for allergens. Always read the packet.</p>
   </footer>

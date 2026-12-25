@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "_form.html" import token %}
+{% block title %}{{ title }} | Pot &amp; Plenty{% endblock %}
+{% block main %}
+<h1>{{ title }}</h1>
+<p class="lead">{{ text }}</p>
+<form method="post">
+  {{ token() }}
+  <button type="submit">{{ button }}</button>
+  <a class="cancel" href="{{ cancel }}">Cancel</a>
+</form>
+{% endblock %}

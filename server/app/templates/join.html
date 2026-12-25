@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_form.html" import row %}
+{% block title %}Join a household | Pot &amp; Plenty{% endblock %}
+{% block main %}
+<h1>Join {{ household.name }}</h1>
+<p class="lead">You will share recipes with everyone in this household.</p>
+<form class="panel narrow" method="post" novalidate>
+  {{ form.hidden_tag() }}
+  {{ row(form.name, maxlength=60, autocomplete="name") }}
+  {{ row(form.email, type="email", maxlength=254, autocomplete="email") }}
+  {{ row(form.password, maxlength=128, autocomplete="new-password") }}
+  <button type="submit">Create account and join</button>
+</form>
+<p>Have an account? <a href="{{ url_for('accounts.sign_in', next=request.path) }}">Sign in to join</a></p>
+{% endblock %}

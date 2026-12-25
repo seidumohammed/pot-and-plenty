@@ -17,6 +17,30 @@ DATABASE_URL = os.environ.get(
 )
 
 
+PASSWORD = "four plain words here"
+
+
+def empty(db):
+    """Remove everything. For few rows this is faster than TRUNCATE."""
+    for table in ("recipe", "member", "household", "sign_in_attempt"):
+        db.execute(text(f"DELETE FROM {table}"))  # noqa: S608
+    db.commit()
+
+
+def sign_up(browser, name):
+    """Make an account and a household, and stay signed in."""
+    done = browser.post(
+        "/sign-up",
+        data={
+            "name": name,
+            "email": f"{name.lower()}@example.com",
+            "password": PASSWORD,
+        },
+    )
+    assert done.status_code == 303
+    return browser
+
+
 @pytest.fixture(scope="session")
 def database():
     """Build the tables the same way the live site does."""
@@ -39,7 +63,7 @@ def make_app(database):
                 "SECRET_KEY": "test",
                 "DATABASE_URL": database,
                 "WTF_CSRF_ENABLED": False,
-                "ALLOW_EDITING": True,
+                "ALLOW_ACCOUNTS": True,
                 **config,
             }
         )
@@ -49,12 +73,11 @@ def make_app(database):
     yield build
     for app in apps:
         with app.app_context():
-            session().execute(text("TRUNCATE recipe CASCADE"))
-            session().commit()
+            empty(session())
         app.extensions["db"].dispose()
 
 
 @pytest.fixture
 def client(make_app):
-    """Return a browser for an app that allows editing."""
-    return make_app().test_client()
+    """Return a browser signed in as Ama, who owns a household."""
+    return sign_up(make_app().test_client(), "Ama")

@@ -16,11 +16,11 @@ This computer has no Docker, so the live image has never been built here. A chec
 - The home page shows 40 recipes.
 - Searching for "eggplant" finds aubergine dishes.
 - Changing the number of people changes the amounts.
-- There is no "Add a recipe" link, and `/recipes/new` says the page does not exist.
+- There is no "Sign in" or "Add a recipe" link, and `/sign-up` and `/recipes/new` say the page does not exist.
 - `/healthz` answers `{"status":"ok"}`.
 
 ## Good to know
 
 - The free server sleeps after a quiet period. The next visitor waits up to a minute.
-- Never set `ALLOW_EDITING` on Render. There are no accounts yet, so anyone could change the recipes.
+- Leave `ALLOW_ACCOUNTS` unset on Render. It keeps sign-up, sign-in and adding recipes closed to the public.
 - Each start adds sample recipes that are missing. It never changes one that is already there.

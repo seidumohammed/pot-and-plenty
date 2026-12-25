@@ -19,7 +19,7 @@
   </div>
   <label class="choice"><input type="checkbox" name="quick" value="1"{% if quick %} checked{% endif %}> 30 minutes or less</label>
   <button type="submit">Search</button>
-  {% if config.ALLOW_EDITING %}<a class="add" href="{{ url_for('recipes.new') }}">Add a recipe</a>{% endif %}
+  {% if current_user.is_authenticated %}<a class="add" href="{{ url_for('recipes.new') }}">Add a recipe</a>{% endif %}
 </form>
 <section id="results" aria-label="Recipes">
 {% include "_results.html" %}

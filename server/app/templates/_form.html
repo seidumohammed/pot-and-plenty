@@ -1,0 +1,8 @@
+{% macro row(field) %}
+<div class="row">
+  {{ field.label }}
+  {{ field(**dict(kwargs, **({"aria-invalid": "true", "aria-describedby": field.id ~ "-error"} if field.errors else {}))) }}
+  {% if field.errors %}<p class="error" id="{{ field.id }}-error">{{ field.errors[0] }}</p>{% endif %}
+</div>
+{% endmacro %}
+{% macro token() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}

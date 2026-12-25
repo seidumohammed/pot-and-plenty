@@ -14,4 +14,4 @@ services:
         generateValue: true
       - key: DATABASE_URL
         sync: false # Render asks for this once. Paste the Neon address.
-      # ALLOW_EDITING is left out on purpose, so nobody can change recipes.
+      # ALLOW_ACCOUNTS is left out on purpose, so accounts stay closed.

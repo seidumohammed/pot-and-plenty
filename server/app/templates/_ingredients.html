@@ -19,7 +19,7 @@
   {% elif not item.name or (item.status == "kept" and not item.amount) %}
   <li><span class="whole">{{ item.text }}
     {%- if item.unchanged %} <small>(amount not changed)</small>{% endif %}
-    {%- if item.status == "ask" and config.ALLOW_EDITING %} <a href="{{ url_for('recipes.check', slug=recipe.slug) }}">Check this line</a>{% endif %}</span></li>
+    {%- if item.status == "ask" and current_user.is_authenticated and recipe.household_id == current_user.household_id %} <a href="{{ url_for('recipes.check', slug=recipe.slug) }}">Check this line</a>{% endif %}</span></li>
   {% else %}
   <li><span class="amount">{{ item.amount }}</span>
     <span><span class="food">{{ item.name }}</span>{% if item.note %}<small>{{ item.note }}</small>{% endif %}</span></li>

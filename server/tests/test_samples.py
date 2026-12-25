@@ -3,12 +3,14 @@
 import re
 
 import pytest
-from sqlalchemy import event, select, text
+from sqlalchemy import event, select
 
 from app import create_app
 from app.db import session
 from app.models import Recipe
 from seed.load import load, sample_recipes
+
+from .conftest import empty
 
 
 def titles(page):
@@ -24,8 +26,7 @@ def full(database):
         load(session())
     yield app
     with app.app_context():
-        session().execute(text("TRUNCATE recipe CASCADE"))
-        session().commit()
+        empty(session())
     app.extensions["db"].dispose()
 
 

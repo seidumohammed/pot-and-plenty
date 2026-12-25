@@ -4,7 +4,7 @@ Each recipe keeps a list of the words it can be found by. The list
 includes the other names of its foods, so "eggplant" finds aubergine.
 """
 
-from sqlalchemy import func, literal_column, select
+from sqlalchemy import func, literal_column
 
 from kitchen.words import tokens
 
@@ -36,9 +36,8 @@ def search_words(recipe):
     )
 
 
-def find_recipes(db, words="", cuisine="", quick=False):
-    """Return recipes that match every word, best match first."""
-    query = select(Recipe)
+def find_recipes(db, query, words="", cuisine="", quick=False):
+    """Narrow a query to recipes with every word, best match first."""
     wanted = [w for w in tokens(words) if w not in SMALL_WORDS]
     if words.strip():
         if not wanted:
@@ -54,15 +53,15 @@ def find_recipes(db, words="", cuisine="", quick=False):
     return db.scalars(query.order_by(Recipe.title)).all()
 
 
-def cuisines(db):
-    """Return every cuisine in use, in order."""
-    query = select(Recipe.cuisine).distinct().order_by(Recipe.cuisine)
-    return db.scalars(query).all()
+def cuisines(db, query):
+    """Return every cuisine among these recipes, in order."""
+    names = query.with_only_columns(Recipe.cuisine).distinct()
+    return db.scalars(names.order_by(Recipe.cuisine)).all()
 
 
-def recipes_to_check(db):
-    """Return the ids of recipes with a line nobody has settled."""
-    query = select(IngredientLine.recipe_id).where(
-        IngredientLine.status == "ask"
+def recipes_to_check(db, query):
+    """Return the ids of those with a line nobody has settled."""
+    unclear = query.with_only_columns(Recipe.id).where(
+        Recipe.lines.any(IngredientLine.status == "ask")
     )
-    return set(db.scalars(query))
+    return set(db.scalars(unclear))
