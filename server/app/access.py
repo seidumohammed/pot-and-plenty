@@ -11,7 +11,7 @@ from flask import abort, current_app, redirect, request, url_for
 from flask_login import current_user
 from sqlalchemy import or_, select
 
-from .models import PlannedMeal, Recipe
+from .models import BoughtTick, PlannedMeal, Recipe
 
 
 def members_only(view):
@@ -66,4 +66,12 @@ def own_meals():
     """Select only meals that this household planned."""
     return select(PlannedMeal).where(
         PlannedMeal.household_id == current_user.household_id
+    )
+
+
+def own_ticks():
+    """Select only what this household ticked, and did not untick."""
+    return select(BoughtTick).where(
+        BoughtTick.household_id == current_user.household_id,
+        BoughtTick.removed_at.is_(None),
     )

@@ -17,7 +17,7 @@ from sqlalchemy import (
     func,
     text,
 )
-from sqlalchemy.dialects.postgresql import TSVECTOR
+from sqlalchemy.dialects.postgresql import JSONB, TSVECTOR
 from sqlalchemy.orm import (
     DeclarativeBase,
     Mapped,
@@ -310,3 +310,36 @@ class PlannedLine(LineColumns, Base):
     meal_id: Mapped[int] = mapped_column(
         ForeignKey("planned_meal.id", ondelete="CASCADE"), index=True
     )
+
+
+class BoughtTick(Base):
+    """Something ticked on the shopping list of one week.
+
+    The phone makes the reference, so a tick sent twice is stored once.
+    An unticked row stays, so a late copy cannot bring it back.
+    """
+
+    __tablename__ = "bought_tick"
+    __table_args__ = (
+        UniqueConstraint("household_id", "ref", name="tick_once"),
+        Index("tick_week", "household_id", "week"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    household_id: Mapped[int] = mapped_column(
+        ForeignKey("household.id", ondelete="CASCADE")
+    )
+    ref: Mapped[str] = mapped_column(String(36))
+    # The Monday of the week on the list.
+    week: Mapped[date]
+    # Which line, such as "food:onion".
+    line: Mapped[str] = mapped_column(String(210))
+    # There is enough for this much, such as {"piece": "4"}.
+    amounts: Mapped[dict] = mapped_column(JSONB)
+    # Empty when that person has deleted their account.
+    member_id: Mapped[int | None] = mapped_column(
+        ForeignKey("member.id", ondelete="SET NULL"), index=True
+    )
+    at: Mapped[datetime] = _moment(server_default=func.now())
+    removed_at: Mapped[datetime | None] = _moment()
+    member: Mapped[Member | None] = relationship()

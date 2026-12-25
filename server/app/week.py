@@ -1,6 +1,6 @@
 """Pages for the week plan and its shopping list."""
 
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 
 from flask import (
     Blueprint,
@@ -17,7 +17,7 @@ from sqlalchemy.orm import selectinload
 from wtforms import DateField, IntegerField, SelectField
 from wtforms.validators import InputRequired, NumberRange, ValidationError
 
-from . import planning
+from . import planning, ticks
 from .access import members_only, own_meals, own_recipes, visible_recipes
 from .db import session
 from .models import PlannedMeal, Recipe
@@ -83,13 +83,17 @@ def show():
 @bp.get("/list")
 @members_only
 def shopping():
-    """Show one shopping list for the week."""
+    """Show one shopping list for the week, and what is bought."""
     days = _asked_week()
     meals = planning.meals_in(session(), days, lines=True)
+    basket = planning.shopping_list(meals)
     return render_template(
         "list.html",
         meals=meals,
-        basket=planning.shopping_list(meals),
+        basket=basket,
+        ticked=ticks.compare(session(), days[0], basket),
+        as_json=ticks.as_json,
+        made_at=datetime.now(UTC),
         **_around(days),
     )
 

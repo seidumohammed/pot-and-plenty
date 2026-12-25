@@ -27,6 +27,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements-dev.txt
+      - run: playwright install --with-deps chromium
       - run: ruff check .
       - run: ruff format --check .
       - run: pycodestyle --max-line-length=79 --max-doc-length=72 --ignore=E203,W503 .

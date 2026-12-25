@@ -1,12 +1,23 @@
 {% extends "base.html" %}
 {% from "_week.html" import changed, dates, weeks %}
 {% block title %}Shopping list | Pot &amp; Plenty{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='shop.js') }}" defer></script>{% endblock %}
+{% macro box(label, done) %}
+<label class="tick"><input type="checkbox" autocomplete="off" aria-label="{{ label }}"{% if done %} checked{% endif %}></label>
+{% endmacro %}
+{% macro facts(key, enough, ticks) %}data-line="{{ key }}" data-enough="{{ as_json(enough) }}" data-ticks="{{ ticks|map(attribute='ref')|join(' ') }}"{% endmacro %}
+{% macro names(ticks) %}Ticked by {{ ticks|map(attribute="who")|unique|join(" and ") }}{% endmacro %}
 {% macro line_row(line) %}
-<li>
+{% set now = ticked.lines[line.key] %}
+{% set amount = now.left or line.words or "some" %}
+<li class="item{% if now.done %} done{% endif %}" {{ facts(line.key, now.enough, now.ticks) }}>
+  {{ box(label=line.name ~ ", " ~ amount, done=now.done) }}
   <details>
     <summary>
       <span class="food">{{ line.name }}</span>
-      <span class="amount">{{ line.words or "some" }}{% if line.totals and line.unmeasured %} or more{% endif %}</span>
+      <span class="amount">{{ amount }}</span>
+      {% if now.done %}<small>{{ names(now.ticks) }}{% if now.spare %}. {{ now.spare }} more than the plan needs{% endif %}</small>
+      {% elif now.bought %}<small>Bought already: {{ now.bought }}</small>{% endif %}
     </summary>
     <div class="sum">
       {% for total in line.totals %}
@@ -33,6 +44,9 @@
 {% endmacro %}
 {% block main %}
 <h1>Shopping list</h1>
+<p class="signal" id="signal" role="status"></p>
+<noscript><p>Ticking things off needs JavaScript. The list itself does not.</p></noscript>
+<div id="list" data-week="{{ days[0] }}" data-for="{{ current_user.household_id }}:{{ current_user.id }}" data-made="{{ made_at.isoformat(timespec='seconds') }}">
 <p class="lead tight">{{ dates(days) }}. {{ meals|length }} meal{{ "" if meals|length == 1 else "s" }}, {{ basket.lines|length }} thing{{ "" if basket.lines|length == 1 else "s" }} to buy.</p>
 {{ weeks("week.shopping", before, after, days, today) }}
 {% if not meals %}
@@ -52,7 +66,7 @@
   </ul>
 </section>
 {% endif %}
-{% if basket.lines %}<p class="count">Open a line to see the sum behind it.</p>{% endif %}
+{% if basket.lines %}<p class="count"><strong><span id="done">{{ ticked.done }}</span> of {{ basket.lines|length }} bought.</strong> Open a line to see the sum behind it.</p>{% endif %}
 <div class="shop">
 {% for aisle, lines in basket.aisles %}
 <section class="aisle">
@@ -65,4 +79,18 @@
 <p class="count">Not on the list, because it comes from your kitchen: {{ basket.at_home|map(attribute="name")|join(", ") }}.</p>
 {% endif %}
 {% endif %}
+{% if ticked.gone %}
+<section class="aisle">
+  <h2>Bought, but no longer on the plan</h2>
+  <ul class="lines">
+    {% for item in ticked.gone %}
+    <li class="item done gone" {{ facts(item.key, item.enough, item.ticks) }}>
+      {{ box(label=item.name ~ ", " ~ item.words, done=true) }}
+      <p><span class="food">{{ item.name }}</span> <span class="amount">{{ item.words }}</span> <small>{{ names(item.ticks) }}</small></p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+</div>
 {% endblock %}

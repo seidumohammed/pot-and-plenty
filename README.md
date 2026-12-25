@@ -6,7 +6,7 @@ A meal planner that turns a week of recipes into one shopping list. You choose m
 
 Accounts are not open to the public yet. The steps left are in [docs/open-accounts.md](docs/open-accounts.md).
 
-**Status:** stages 1 to 5 of 8 are built: the ingredient reader, the recipes, accounts with households, the week plan with its shopping list, and what it takes to open accounts to the public. See [PLAN.md](PLAN.md). How it was put online is in [docs/go-live.md](docs/go-live.md).
+**Status:** stages 1 to 6 of 8 are built: the ingredient reader, the recipes, accounts with households, the week plan with its shopping list, what it takes to open accounts to the public, and ticking the list in a shop without a signal. See [PLAN.md](PLAN.md). How it was put online is in [docs/go-live.md](docs/go-live.md).
 
 ## What works now
 
@@ -16,6 +16,7 @@ Accounts are not open to the public yet. The steps left are in [docs/open-accoun
 - A week plan. Choose meals for each day and say how many people are eating
 - One shopping list for the week, in the order of a shop. "2 onions", "half an onion" and "220 g onions" become one line
 - The sum behind every line: which meals need it, what was converted and how it was rounded
+- A shopping list that opens and can be ticked without a signal, and that two people can share
 - Accounts that begin with a confirmed email address, a way back in after a forgotten password, and a button that deletes everything
 - A backup script that restores each copy and checks it (`ops`)
 - Accounts and households. The recipes you add are seen only by the people you share a household with
@@ -73,6 +74,8 @@ pytest
 ```
 
 The tests use the `potandplenty_test` database and empty it as they go.
+
+Some tests open two real browsers. Run `playwright install chromium` once, or set `BROWSER_CHANNEL` to `msedge` or `chrome` to use a browser you already have.
 
 ## Credits
 

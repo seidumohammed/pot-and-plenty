@@ -87,6 +87,21 @@ class Total:
     need_words: str
     exact: bool
     shares: tuple
+    # What is being counted, such as "piece" or "pack:tin:400:g".
+    kind: str = ""
+    # The rest is needed to write other amounts in the same unit.
+    size: Fraction = Fraction(1)
+    pack: tuple | None = None
+    food: Food | None = None
+
+    def write(self, amount):
+        """Write another amount in the unit of this total."""
+        return _write(self.food, amount / self.size, self.unit, self.pack)
+
+    def round_up(self, amount):
+        """Round another amount up, the way this total was."""
+        size = self.size
+        return _round_up(amount / size, self.unit, self.exact) * size
 
     @property
     def rounded(self):
@@ -105,6 +120,9 @@ class Line:
     totals: tuple = ()
     # Meals that ask for some, but do not say how much.
     unmeasured: tuple = ()
+    # The same for the same thing, however much of it is needed.
+    key: str = ""
+    food: Food | None = None
 
     @property
     def about(self):
@@ -136,6 +154,7 @@ class Basket:
 
 @dataclass
 class _Group:
+    key: str
     food: Food
     uses: list = field(default_factory=list)
     unmeasured: list = field(default_factory=list)
@@ -165,10 +184,11 @@ def make_basket(uses):
             continue
         # A line kept in the person's own words joins only lines with
         # the same words. "Oat milk" never becomes milk.
-        own = reading.status == KEPT
         name = reading.food.name
-        key = (own, tuple(tokens(name)) or name) if own else (own, name)
-        group = groups.setdefault(key, _Group(reading.food))
+        key = f"food:{name}"
+        if reading.status == KEPT:
+            key = f"own:{' '.join(tokens(name)) or name}"
+        group = groups.setdefault(key, _Group(key, reading.food))
         if reading.amount is None:
             group.unmeasured.append(Share(use.meal, reading.text))
         else:
@@ -222,7 +242,12 @@ def _add_up(group):
         for kind in sorted(totals, key=_counted_first)
     )
     return Line(
-        _name(food, totals), food.aisle, totals, tuple(group.unmeasured)
+        _name(food, totals),
+        food.aisle,
+        totals,
+        tuple(group.unmeasured),
+        group.key,
+        food,
     )
 
 
@@ -276,7 +301,9 @@ def _to_whole(part, unit, food):
 def _total(food, kind, parts):
     need = sum(part.amount for part in parts)
     exact = all(part.exact for part in parts)
-    size, unit = _unit_for(kind, need, parts)
+    # Here we do not know the weight. Keep cups if cups were asked for.
+    cups = {part.reading.unit for part in parts} & SPOONS_AND_CUPS
+    size, unit = _unit_for(food, kind, need, cups)
     pack = kind[2] if kind[0] == "pack" else None
     buy = _round_up(need / size, unit, exact) * size
     if unit == "tsp" and buy == TBSP:
@@ -297,10 +324,41 @@ def _total(food, kind, parts):
         )
         for part in parts
     )
-    return Total(need, buy, unit, words(buy), words(need), exact, shares)
+    return Total(
+        need,
+        buy,
+        unit,
+        words(buy),
+        words(need),
+        exact,
+        shares,
+        kind_text(kind),
+        size,
+        pack,
+        food,
+    )
 
 
-def _unit_for(kind, need, parts):
+def kind_text(kind):
+    """Write a kind as text, to be stored and compared later."""
+    if kind[0] == "pack":
+        amount, unit = kind[2]
+        return f"pack:{kind[1]}:{amount}:{unit}"
+    return kind[0]
+
+
+def describe(food, text, amount):
+    """Write an amount of a stored kind, such as "2 x 400 g tins"."""
+    kind = (text,)
+    if text.startswith("pack:"):
+        _, unit, size, size_unit = text.split(":")
+        kind = ("pack", unit, (Fraction(size), size_unit))
+    size, unit = _unit_for(food, kind, amount)
+    pack = kind[2] if kind[0] == "pack" else None
+    return _write(food, amount / size, unit, pack)
+
+
+def _unit_for(food, kind, need, cups=False):
     """Choose the unit to show, and how much of the total it holds."""
     if kind[0] == "pack":
         return Fraction(1), kind[1]
@@ -310,11 +368,8 @@ def _unit_for(kind, need, parts):
         return TSP, "tsp"
     if need < SPOON_LIMIT:
         return TBSP, "tbsp"
-    # Here we do not know the weight. Keep cups if cups were asked for.
-    food = parts[0].reading.food
     liquid = food.aisle in LIQUID_AISLES or food.name in LIQUIDS
-    units = {part.reading.unit for part in parts}
-    if not liquid and units & SPOONS_AND_CUPS:
+    if cups and not liquid:
         return CUP, "cup"
     return Fraction(1), "ml"
 

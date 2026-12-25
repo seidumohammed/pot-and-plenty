@@ -323,13 +323,19 @@ def sign_in():
     return render_template("sign_in.html", form=form, problem=problem), status
 
 
+def _forget_copies(response):
+    """Tell the browser to delete the list it kept for the shop."""
+    response.headers["Clear-Site-Data"] = '"storage"'
+    return response
+
+
 @bp.post("/sign-out")
 def sign_out():
     """Sign out on this device."""
     logout_user()
     cookie.clear()
     flash("You are signed out.")
-    return redirect(url_for("recipes.index"), 303)
+    return _forget_copies(redirect(url_for("recipes.index"), 303))
 
 
 @bp.route("/password", methods=["GET", "POST"])
@@ -365,7 +371,7 @@ def delete_account():
             logout_user()
             cookie.clear()
             flash("Your account is deleted.")
-            return redirect(url_for("recipes.index"), 303)
+            return _forget_copies(redirect(url_for("recipes.index"), 303))
         else:
             flash("Something changed at the same moment. Please look again.")
             return redirect(url_for("household.show"), 303)

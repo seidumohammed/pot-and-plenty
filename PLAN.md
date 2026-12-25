@@ -1,6 +1,6 @@
 # Pot & Plenty: meal planner and shopping list
 
-Status: approved on 24 December 2026, with the name Pot & Plenty. Stages 1 to 5 are built. The site has been live since 25 December 2026 at https://pot-and-plenty.onrender.com. On 25 December 2026 the goal changed: this is now a real app for the public, without a demo. Accounts open on the live site once the steps in [docs/open-accounts.md](docs/open-accounts.md) are done. Stage 6 has not started.
+Status: approved on 24 December 2026, with the name Pot & Plenty. Stages 1 to 6 are built. The site has been live since 25 December 2026 at https://pot-and-plenty.onrender.com. On 25 December 2026 the goal changed: this is now a real app for the public, without a demo. Accounts open on the live site once the steps in [docs/open-accounts.md](docs/open-accounts.md) are done. Stage 7 has not started.
 
 Pot & Plenty helps a household decide what to cook and what to buy. You choose meals for the week and say how many people are eating. The app adjusts each recipe, adds up the ingredients, takes away what is already at home and gives you one shopping list.
 
@@ -84,10 +84,10 @@ If the library does much better, we discuss using it inside the app. It must als
 
 Someone buys 4 onions, then another meal is added at home. The list must not lose the tick or hide the new need.
 
-- A tick records how much was bought, not only that the line is done.
+- A tick records how much there is enough for, not only that the line is done. The largest tick counts, so repeats and late ticks change nothing.
 - If the plan later needs 6, the line returns as "2 more onions".
-- If the plan later needs 3, the line stays ticked. The extra one goes to the cupboard.
-- When shopping is finished, bought items move to the cupboard once, even if the button is pressed twice.
+- If the plan later needs 3, the line stays ticked. The extra one goes to the cupboard, once stage 7 adds it.
+- From stage 7: when shopping is finished, bought items move to the cupboard once, even if the button is pressed twice.
 
 **Poor signal in the shop:** the list opens and can be ticked without internet. Each tick has its own reference and is sent when the signal returns, so sending it twice changes nothing. If two people tick the same line, it counts as bought once, and the list shows who ticked it.
 
@@ -107,7 +107,7 @@ Water, salt, pepper and oil are not counted as missing. Every suggestion gives i
 |---|---|---|
 | Web app | Flask, Python 3.12 | The framework chosen for this project. It is small, so we choose and explain each added part |
 | Pages | Jinja templates with HTMX | Pages are built on the server, and small parts update without a full reload |
-| Offline list | A small amount of TypeScript and a service worker | Only the shopping list needs to work offline |
+| Offline list | A small amount of JavaScript and a service worker | Only the shopping list needs to work offline |
 | Database | PostgreSQL, SQLAlchemy, Alembic | Reliable links between recipes, plans and lists, with tracked database changes |
 | Sign-in | Flask-Login, with Argon2 for passwords | Well-known parts instead of home-made security |
 | Forms | Flask-WTF | Checks input and blocks forged form requests |

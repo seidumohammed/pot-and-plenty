@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from "_form.html" import token %}
 {% block title %}Household | Pot &amp; Plenty{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='sign-out.js') }}" defer></script>{% endblock %}
 {% block main %}
 <h1>{{ current_user.household.name }}</h1>
 <section class="block" aria-labelledby="people-title">
@@ -55,7 +56,7 @@
   <h2 id="account-title">Your account</h2>
   <p>Signed in as {{ current_user.email }}. <a href="{{ url_for('accounts.password') }}">Change password</a>
   {%- if not current_user.is_owner %} or <a href="{{ url_for('household.leave') }}">leave this household</a>{% endif %}.</p>
-  <form method="post" action="{{ url_for('accounts.sign_out') }}">
+  <form method="post" action="{{ url_for('accounts.sign_out') }}" data-sign-out>
     {{ token() }}
     <button class="plain" type="submit">Sign out</button>
   </form>

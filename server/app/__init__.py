@@ -71,7 +71,7 @@ def create_app(config=None):
     # Read the food list now, so a mistake in it stops the app at once.
     load_foods()
 
-    from . import accounts, alerts, household, reader, recipes, week
+    from . import accounts, alerts, household, reader, recipes, shop, week
 
     accounts.login_manager.init_app(app)
     alerts.init_app(app)
@@ -79,6 +79,7 @@ def create_app(config=None):
     app.register_blueprint(accounts.bp)
     app.register_blueprint(household.bp)
     app.register_blueprint(week.bp)
+    app.register_blueprint(shop.bp)
     app.register_blueprint(recipes.bp)
     app.register_blueprint(reader.bp)
     app.add_url_rule("/healthz", view_func=_healthy)

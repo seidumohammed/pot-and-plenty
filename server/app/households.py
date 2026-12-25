@@ -12,6 +12,7 @@ from sqlalchemy import delete, select, update
 
 from . import links
 from .models import (
+    BoughtTick,
     Household,
     Invitation,
     Member,
@@ -114,7 +115,7 @@ def join(db, invitation_id, member):
     db.add(member)
     db.flush()
     if old_id:
-        for table in (Recipe, PlannedMeal):
+        for table in (Recipe, PlannedMeal, BoughtTick):
             db.execute(
                 update(table)
                 .where(table.household_id == old_id)
