@@ -272,6 +272,13 @@ a.tag { display: inline-block; color: var(--ink); }
 .sum p { margin: .5rem 0 0; color: var(--quiet); font-size: 1rem; }
 .unread { padding: .75rem .25rem; }
 
+.prose { max-width: 42rem; }
+.prose h2 { margin: 2rem 0 .5rem; }
+.prose dl { margin: 0; padding: 0; background: none; }
+.prose dl div { display: block; margin: 0 0 1rem; }
+.prose dt { color: var(--ink); font-weight: 700; }
+.prose dd { margin: 0; }
+
 footer { margin-top: 4rem; padding-block: 1.5rem; color: var(--quiet); font-size: 1rem; }
 footer p { margin: 0 0 .25rem; }
 @media (max-width: 30rem) {

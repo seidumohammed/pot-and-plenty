@@ -22,5 +22,5 @@ This computer has no Docker, so the live image has never been built here. A chec
 ## Good to know
 
 - The free server sleeps after a quiet period. The next visitor waits up to a minute.
-- Leave `ALLOW_ACCOUNTS` unset on Render. It keeps sign-up, sign-in and adding recipes closed until stage 5 of `PLAN.md` is finished.
+- Leave `ALLOW_ACCOUNTS` unset on Render. It keeps sign-up, sign-in and adding recipes closed until the steps in `open-accounts.md` are done.
 - Each start adds sample recipes that are missing. It never changes one that is already there.

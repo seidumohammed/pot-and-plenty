@@ -1,6 +1,7 @@
 """A real PostgreSQL test database, emptied after every test."""
 
 import os
+import re
 
 import pytest
 from alembic import command
@@ -22,21 +23,40 @@ PASSWORD = "four plain words here"
 
 def empty(db):
     """Remove everything. For few rows this is faster than TRUNCATE."""
-    for table in ("recipe", "member", "household", "sign_in_attempt"):
+    for table in (
+        "recipe",
+        "member",
+        "household",
+        "attempt",
+        "email_link",
+    ):
         db.execute(text(f"DELETE FROM {table}"))  # noqa: S608
     db.commit()
 
 
+def emails(browser):
+    """Return every email the site has sent, newest last."""
+    return browser.application.extensions.setdefault("outbox", [])
+
+
+def emailed_link(browser, email, page="/sign-up"):
+    """Ask for a link at this page, and read it from the email."""
+    assert browser.post(page, data={"email": email}).status_code == 200
+    message = emails(browser)[-1]
+    assert message["to"] == [{"email": email}]
+    found = re.search(r"http://localhost:8100(/\S+)", message["textContent"])
+    return found[1]
+
+
+def finish(browser, link, name):
+    """Fill in the form behind an emailed link."""
+    return browser.post(link, data={"name": name, "password": PASSWORD})
+
+
 def sign_up(browser, name):
     """Make an account and a household, and stay signed in."""
-    done = browser.post(
-        "/sign-up",
-        data={
-            "name": name,
-            "email": f"{name.lower()}@example.com",
-            "password": PASSWORD,
-        },
-    )
+    link = emailed_link(browser, f"{name.lower()}@example.com")
+    done = finish(browser, link, name)
     assert done.status_code == 303
     return browser
 
@@ -64,6 +84,7 @@ def make_app(database):
                 "DATABASE_URL": database,
                 "WTF_CSRF_ENABLED": False,
                 "ALLOW_ACCOUNTS": True,
+                "BEHIND_CLOUDFLARE": False,
                 **config,
             }
         )

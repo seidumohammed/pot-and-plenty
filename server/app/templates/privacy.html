@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Privacy | Pot &amp; Plenty{% endblock %}
+{% block main %}
+<div class="prose">
+<h1>Privacy</h1>
+<p class="lead">Pot &amp; Plenty keeps only what it needs to plan your meals. There are no adverts and no tracking, and nothing is sold.</p>
+{% if not config.ALLOW_ACCOUNTS %}
+<p><b>Accounts are not open yet.</b> Today, nothing you type here is saved. This page says what will happen once they are.</p>
+{% endif %}
+
+<h2>What we keep</h2>
+<dl>
+  <div><dt>Your name, email address and password</dt><dd>So that you can sign in and your household knows who you are. Your password is stored in a form that cannot be turned back into words.</dd></div>
+  <div><dt>Your recipes and meal plans</dt><dd>So that you can use them. Everyone in your household can see and change them. Nobody in another household can.</dd></div>
+  <div><dt>Counts of recent tries</dt><dd>To stop people guessing passwords or sending floods of email. Email and internet addresses are scrambled first, and the counts are deleted when they are more than a day old.</dd></div>
+</dl>
+<p>We use your details to provide the account you asked for and to keep the site safe.</p>
+
+<h2>Where it is kept</h2>
+<dl>
+  <div><dt>Neon</dt><dd>Holds the database, in Germany.</dd></div>
+  <div><dt>Render</dt><dd>Runs the site, in Germany. It keeps a log of page visits for a short time.</dd></div>
+  <div><dt>Brevo</dt><dd>Sends our emails: the links you ask for, and a note when your password changes.</dd></div>
+  <div><dt>GitHub</dt><dd>Holds a private backup copy, which may be outside Europe. Each copy is deleted after 14 days.</dd></div>
+</dl>
+
+<h2>Cookies</h2>
+<p>We use one cookie. It keeps you signed in, for up to 30 days, and protects the forms you send.</p>
+
+<h2>Deleting your account</h2>
+<p>You can delete your account yourself at any time: open Household, then choose Delete account. It is removed from the site at once. If nobody else is in your household, its recipes and plans go too. If you share it, they stay with the others. Backup copies are gone within 14 days.</p>
+
+<h2>Your questions and rights</h2>
+<p>You can ask for a copy of your data, or for something to be corrected or deleted.
+{% if config.CONTACT_EMAIL %}The site is run by {{ config.CONTACT_NAME }}. Write to <a href="mailto:{{ config.CONTACT_EMAIL }}">{{ config.CONTACT_EMAIL }}</a>.{% endif %}
+You can also complain to the data protection office in your country.</p>
+<p>Pot &amp; Plenty is not meant for children under 16.</p>
+<p class="aside">Last changed on 25 December 2026.</p>
+</div>
+{% endblock %}

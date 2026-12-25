@@ -10,7 +10,7 @@ from sqlalchemy import func, select, update
 from app.db import session
 from app.models import Household, Invitation, Member, Recipe
 
-from .conftest import PASSWORD, sign_up
+from .conftest import emailed_link, finish, sign_up
 from .test_recipes import add, change, titles
 
 # Pages that a person without an account may open.
@@ -24,6 +24,10 @@ PUBLIC = {
     "accounts.sign_in",
     "accounts.sign_out",
     "accounts.join",
+    "accounts.start",
+    "accounts.forgot",
+    "accounts.reset",
+    "_privacy",
 }
 
 
@@ -64,12 +68,11 @@ def invitation(owner):
 
 def join(app, link, name):
     browser = app.test_client()
-    data = {
-        "name": name,
-        "email": f"{name.lower()}@example.com",
-        "password": PASSWORD,
-    }
-    return browser, browser.post(link, data=data)
+    page = browser.get(link)
+    if page.status_code == 410:
+        return browser, page
+    start = emailed_link(browser, f"{name.lower()}@example.com", link)
+    return browser, finish(browser, start, name)
 
 
 def member_id(app, name):
@@ -160,8 +163,15 @@ def test_two_people_cannot_use_one_invitation_together(app, ama):
     for turn in range(3):
         link = invitation(ama)
         names = [f"One{turn}", f"Two{turn}"]
+        browser = app.test_client()
+        starts = [
+            emailed_link(browser, f"{name.lower()}@example.com", link)
+            for name in names
+        ]
         with ThreadPoolExecutor(2) as pool:
-            done = pool.map(lambda n, x=link: join(app, x, n)[1], names)
+            done = pool.map(
+                lambda x, n: finish(app.test_client(), x, n), starts, names
+            )
         assert sorted(x.status_code for x in done) == [303, 410]
 
 
@@ -271,7 +281,13 @@ def test_the_public_site_has_no_accounts(make_app, ama):
         "token": "x",
         "filename": "style.css",
     }
-    open_pages = {"static", "_healthy", "recipes.index", "reader.read"}
+    open_pages = {
+        "static",
+        "_healthy",
+        "_privacy",
+        "recipes.index",
+        "reader.read",
+    }
     for name, method, address in every_address(app, **values):
         if name not in open_pages:
             page = visitor.open(address, method=method)

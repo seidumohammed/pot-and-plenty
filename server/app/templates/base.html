@@ -37,6 +37,7 @@
     {% elif current_user.is_authenticated %}<p>Only your household sees your recipes and plans.</p>{% endif %}
     <p>Typical weights come from <a href="https://fdc.nal.usda.gov/">USDA FoodData Central</a>.
       This site does not check for allergens. Always read the packet.</p>
+    <p><a href="{{ url_for('_privacy') }}">Privacy</a></p>
   </footer>
 </body>
 </html>

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% from "_form.html" import row %}
+{% block title %}Check your email | Pot &amp; Plenty{% endblock %}
+{% block main %}
+<h1>Check your email</h1>
+<p class="lead">If {{ email }} can be used here, an email is on its way.</p>
+<p>Nothing after a few minutes? Look in your spam folder and check the address above. You can ask again, up to three times an hour.</p>
+<p><a href="{{ request.path }}">Ask again</a></p>
+{% endblock %}

@@ -4,9 +4,9 @@ A meal planner that turns a week of recipes into one shopping list. You choose m
 
 **Live site:** https://pot-and-plenty.onrender.com. It sleeps when nobody uses it, so the first page can take up to a minute.
 
-Accounts are not open to the public yet. The work left before that is in [PLAN.md](PLAN.md).
+Accounts are not open to the public yet. The steps left are in [docs/open-accounts.md](docs/open-accounts.md).
 
-**Status:** stages 1 to 4 of 8 are built: the ingredient reader, the recipes, accounts with households, and the week plan with its shopping list. Opening accounts to the public comes next. See [PLAN.md](PLAN.md). How it was put online is in [docs/go-live.md](docs/go-live.md).
+**Status:** stages 1 to 5 of 8 are built: the ingredient reader, the recipes, accounts with households, the week plan with its shopping list, and what it takes to open accounts to the public. See [PLAN.md](PLAN.md). How it was put online is in [docs/go-live.md](docs/go-live.md).
 
 ## What works now
 
@@ -16,6 +16,8 @@ Accounts are not open to the public yet. The work left before that is in [PLAN.m
 - A week plan. Choose meals for each day and say how many people are eating
 - One shopping list for the week, in the order of a shop. "2 onions", "half an onion" and "220 g onions" become one line
 - The sum behind every line: which meals need it, what was converted and how it was rounded
+- Accounts that begin with a confirmed email address, a way back in after a forgotten password, and a button that deletes everything
+- A backup script that restores each copy and checks it (`ops`)
 - Accounts and households. The recipes you add are seen only by the people you share a household with
 - Invitation links that work once, for seven days
 - Add, correct and delete your household's recipes, or copy a sample and change it

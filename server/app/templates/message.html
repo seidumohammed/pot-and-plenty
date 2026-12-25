@@ -3,5 +3,6 @@
 {% block main %}
 <h1>{{ title }}</h1>
 <p>{{ message }}</p>
+{% if again %}<p><a href="{{ again }}">Get a new link</a></p>{% endif %}
 <p><a href="{{ url_for('recipes.index') }}">Back to the start</a></p>
 {% endblock %}

@@ -59,5 +59,6 @@
     {{ token() }}
     <button class="plain" type="submit">Sign out</button>
   </form>
+  <p class="aside"><a href="{{ url_for('accounts.delete_account') }}">Delete account</a></p>
 </section>
 {% endblock %}

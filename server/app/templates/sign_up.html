@@ -3,14 +3,12 @@
 {% block title %}Create an account | Pot &amp; Plenty{% endblock %}
 {% block main %}
 <h1>Start your household</h1>
-<p class="lead">Add your own recipes, then invite the people you cook with. Only they will see what you add.</p>
+<p class="lead">Add your own recipes, plan the week and share it with the people you cook with. First we check your email address.</p>
 <form class="panel narrow" method="post" novalidate>
   {{ form.hidden_tag() }}
-  {{ row(form.name, maxlength=60, autocomplete="name") }}
   {{ row(form.email, type="email", maxlength=254, autocomplete="email") }}
-  {{ row(form.password, maxlength=128, autocomplete="new-password") }}
-  {{ row(form.household, maxlength=60) }}
-  <button type="submit">Create account</button>
+  <button type="submit">Email me a link</button>
 </form>
+<p>We store little about you. <a href="{{ url_for('_privacy') }}">Read what we keep</a>.</p>
 <p>Have an account? <a href="{{ url_for('accounts.sign_in') }}">Sign in</a>. Were you invited? Open the link you were sent instead.</p>
 {% endblock %}

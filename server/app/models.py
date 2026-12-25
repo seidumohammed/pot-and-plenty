@@ -117,14 +117,33 @@ class Invitation(Base):
     household: Mapped[Household] = relationship()
 
 
-class SignInAttempt(Base):
-    """A try at signing in, kept for a few minutes to slow guessing."""
+class EmailLink(Base):
+    """A link sent by email. It works once. We keep only its hash."""
 
-    __tablename__ = "sign_in_attempt"
-    __table_args__ = (Index("attempt_search", "email_hash", "at"),)
+    __tablename__ = "email_link"
+    __table_args__ = (
+        CheckConstraint("purpose IN ('sign_up', 'reset')", "purpose_known"),
+    )
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    email_hash: Mapped[str] = mapped_column(String(64))
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    purpose: Mapped[str] = mapped_column(String(10))
+    email: Mapped[str] = mapped_column(String(254), index=True)
+    invitation_id: Mapped[int | None] = mapped_column(
+        ForeignKey("invitation.id", ondelete="CASCADE"), index=True
+    )
+    expires_at: Mapped[datetime] = _moment()
+    invitation: Mapped[Invitation | None] = relationship()
+
+
+class Attempt(Base):
+    """One try at something we limit, forgotten after a day."""
+
+    __tablename__ = "attempt"
+    __table_args__ = (Index("attempt_search", "key_hash", "at"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    key_hash: Mapped[str] = mapped_column(String(64))
     at: Mapped[datetime] = _moment()
 
 

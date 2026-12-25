@@ -36,8 +36,16 @@ def create_app(config=None):
     app.config.update(
         SECRET_KEY=os.environ.get("SECRET_KEY"),
         DATABASE_URL=os.environ.get("DATABASE_URL"),
-        # Off unless asked for. PLAN.md says what must come first.
+        # Off unless asked for. See docs/open-accounts.md first.
         ALLOW_ACCOUNTS=os.environ.get("ALLOW_ACCOUNTS") == "1",
+        SITE_URL=_site_url(),
+        MAIL_KEY=os.environ.get("MAIL_KEY"),
+        MAIL_FROM=os.environ.get("MAIL_FROM"),
+        CONTACT_NAME=os.environ.get("CONTACT_NAME"),
+        CONTACT_EMAIL=os.environ.get("CONTACT_EMAIL"),
+        # The free plan sends 300 a day. Leave some for alerts.
+        DAILY_MAIL=250,
+        BEHIND_CLOUDFLARE=os.environ.get("APP_ENV") == "production",
         # A pasted recipe is small. Anything bigger is refused.
         MAX_CONTENT_LENGTH=64 * 1024,
         SESSION_COOKIE_SAMESITE="Lax",
@@ -54,6 +62,7 @@ def create_app(config=None):
         raise RuntimeError("Set DATABASE_URL. See .env.example.")
 
     if os.environ.get("APP_ENV") == "production":
+        _check_ready_for_accounts(app.config)
         # The host's proxy says whether the visitor used https.
         app.wsgi_app = ProxyFix(app.wsgi_app, x_for=0, x_proto=1)
 
@@ -62,9 +71,10 @@ def create_app(config=None):
     # Read the food list now, so a mistake in it stops the app at once.
     load_foods()
 
-    from . import accounts, household, reader, recipes, week
+    from . import accounts, alerts, household, reader, recipes, week
 
     accounts.login_manager.init_app(app)
+    alerts.init_app(app)
     app.before_request(_refuse_empty_bytes)
     app.register_blueprint(accounts.bp)
     app.register_blueprint(household.bp)
@@ -72,13 +82,43 @@ def create_app(config=None):
     app.register_blueprint(recipes.bp)
     app.register_blueprint(reader.bp)
     app.add_url_rule("/healthz", view_func=_healthy)
+    app.add_url_rule("/privacy", view_func=_privacy)
     app.after_request(_add_security_headers)
     app.register_error_handler(403, _owner_needed)
     app.register_error_handler(404, _not_found)
+    app.register_error_handler(500, _broken)
     app.register_error_handler(StaleDataError, _changed_meanwhile)
     app.register_error_handler(413, _too_big)
     app.register_error_handler(CSRFError, _form_expired)
     return app
+
+
+def _site_url():
+    """Return the site's own address. Render sets the second one."""
+    ours = os.environ.get("SITE_URL")
+    given = ours or os.environ.get("RENDER_EXTERNAL_URL")
+    return (given or "http://localhost:8100").rstrip("/")
+
+
+def _check_ready_for_accounts(config):
+    """Do not open accounts while something they need is missing."""
+    needed = ("MAIL_KEY", "MAIL_FROM", "CONTACT_NAME", "CONTACT_EMAIL")
+    missing = [name for name in needed if not config[name]]
+    if config["ALLOW_ACCOUNTS"] and missing:
+        raise RuntimeError(f"Set {', '.join(missing)} to open accounts.")
+
+
+def _privacy():
+    """Say what is stored about people, and why."""
+    return render_template("privacy.html")
+
+
+def _broken(error):
+    return render_template(
+        "message.html",
+        title="Something went wrong",
+        message="It is our fault, not yours. Try again in a few minutes.",
+    ), 500
 
 
 def _healthy():

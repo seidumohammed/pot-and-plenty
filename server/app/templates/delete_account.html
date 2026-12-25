@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "_form.html" import row %}
+{% block title %}Delete your account | Pot &amp; Plenty{% endblock %}
+{% block main %}
+<h1>Delete your account?</h1>
+<p class="lead">This cannot be undone.
+{% if alone %}Your recipes, plans and household are deleted with it.
+{% else %}Recipes and plans in {{ current_user.household.name }} stay with the others.{% if heir %} {{ heir.name }} becomes the owner.{% endif %} Open invitation links stop working.
+{% endif %}</p>
+<form class="panel narrow" method="post" novalidate>
+  {{ form.hidden_tag() }}
+  {{ row(form.current, maxlength=128, autocomplete="current-password") }}
+  <button type="submit">Delete my account</button>
+  <a class="cancel" href="{{ url_for('household.show') }}">Keep it</a>
+</form>
+{% endblock %}

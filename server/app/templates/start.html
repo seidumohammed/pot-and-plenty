@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_form.html" import row %}
+{% block title %}Finish your account | Pot &amp; Plenty{% endblock %}
+{% block main %}
+<h1>{% if household %}Join {{ household.name }}{% else %}Finish your account{% endif %}</h1>
+<p class="lead">You will sign in with {{ email }}.</p>
+<form class="panel narrow" method="post" novalidate>
+  {{ form.hidden_tag() }}
+  <input type="hidden" name="username" value="{{ email }}" autocomplete="username">
+  {{ row(form.name, maxlength=60, autocomplete="name") }}
+  {{ row(form.password, maxlength=128, autocomplete="new-password") }}
+  {% if not household %}{{ row(form.household, maxlength=60) }}{% endif %}
+  <button type="submit">{{ "Create account and join" if household else "Create account" }}</button>
+</form>
+{% endblock %}

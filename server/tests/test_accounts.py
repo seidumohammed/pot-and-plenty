@@ -4,9 +4,12 @@ import re
 
 import pytest
 
-from .conftest import PASSWORD, sign_up
+from .conftest import PASSWORD, emailed_link, emails, sign_up
 
-AMA = {"name": "Ama", "email": "ama@example.com", "password": PASSWORD}
+AMA = {"email": "ama@example.com", "password": PASSWORD}
+
+
+LIVE_SETTINGS = ("MAIL_KEY", "MAIL_FROM", "CONTACT_NAME", "CONTACT_EMAIL")
 
 
 def sign_in(browser, password=PASSWORD, address="ama@example.com", to=""):
@@ -18,31 +21,34 @@ def signed_in(browser):
     return browser.get("/household").status_code == 200
 
 
+@pytest.mark.parametrize("address", ["", "ama", "ama@example", "a b@c.de"])
+def test_a_wrong_address_gets_no_email(make_app, address):
+    browser = make_app().test_client()
+    for page in ("/sign-up", "/forgot"):
+        done = browser.post(page, data={"email": address})
+        assert done.status_code == 422
+    assert emails(browser) == []
+
+
 @pytest.mark.parametrize(
     "change",
     [
         {"name": " "},
-        {"email": "ama"},
-        {"email": "ama@example"},
         {"password": "short"},
         {"password": "aaaaaaaaaaaaaaaa"},
-        {"email": "kitchen@example.com", "password": "my kitchen words"},
+        {"password": "my kitchen words"},
         {"password": "long words " * 12},
     ],
 )
 def test_weak_sign_ups_are_refused(make_app, change):
     browser = make_app().test_client()
-    page = browser.post("/sign-up", data={**AMA, **change})
-    assert page.status_code == 422
+    link = emailed_link(browser, "kitchen@example.com")
+    data = {"name": "Ama", "password": PASSWORD}
+    assert browser.post(link, data={**data, **change}).status_code == 422
     assert not signed_in(browser)
-
-
-def test_an_address_has_one_account_however_it_is_typed(client, make_app):
-    other = make_app().test_client()
-    again = other.post("/sign-up", data={**AMA, "email": " AMA@Example.com "})
-    assert again.status_code == 422
-    assert "already an account" in again.text
-    assert sign_in(other, address="AMA@example.com").status_code == 303
+    # A mistake does not use the link up.
+    assert browser.post(link, data=data).status_code == 303
+    assert signed_in(browser)
 
 
 def test_a_password_is_never_stored_or_shown(client, make_app):
@@ -125,10 +131,17 @@ def test_a_changed_cookie_is_refused(client):
 def test_forged_forms_are_refused(make_app):
     app = make_app(WTF_CSRF_ENABLED=True)
     browser = app.test_client()
-    assert browser.post("/sign-up", data=AMA).status_code == 400
-    page = browser.get("/sign-up").text
-    token = re.search(r'name="csrf_token"[^>]*value="([^"]+)"', page)[1]
-    done = browser.post("/sign-up", data={**AMA, "csrf_token": token})
+
+    def send(address, data):
+        assert browser.post(address, data=data).status_code == 400
+        page = browser.get(address).text
+        found = re.search(r'name="csrf_token"[^>]*value="([^"]+)"', page)
+        return browser.post(address, data={**data, "csrf_token": found[1]})
+
+    send("/sign-up", {"email": AMA["email"]})
+    text = emails(browser)[-1]["textContent"]
+    link = re.search(r"/start/\S+", text)[0]
+    done = send(link, {"name": "Ama", "password": PASSWORD})
     assert done.status_code == 303
     # These have no form class, so check that they are covered as well.
     for address in ("/sign-out", "/household/invitations"):
@@ -149,15 +162,18 @@ def test_a_character_the_database_refuses_is_handled(client):
 
 def test_the_live_site_uses_secure_cookies_and_links(monkeypatch, make_app):
     monkeypatch.setenv("APP_ENV", "production")
-    browser = make_app().test_client()
-    https = {"X-Forwarded-Proto": "https"}
-    done = browser.post("/sign-up", data=AMA, headers=https)
+    ready = dict.fromkeys(LIVE_SETTINGS, "x@example.com")
+    browser = make_app(**ready, SITE_URL="https://pot.example").test_client()
+    https = {"X-Forwarded-Proto": "https", "Host": "evil.example"}
+    browser.post("/sign-up", data={"email": AMA["email"]}, headers=https)
+    text = emails(browser)[-1]["textContent"]
+    assert "evil" not in text
+    link = re.search(r"https://pot\.example(/start/\S+)", text)[1]
+    done = browser.post(
+        link, data={"name": "Ama", "password": PASSWORD}, headers=https
+    )
     cookie = done.headers["Set-Cookie"]
     assert all(x in cookie for x in ("Secure", "HttpOnly", "SameSite=Lax"))
-    secure = {"base_url": "https://localhost"}
-    browser.post("/household/invitations", **secure)
-    page = browser.get("/household", headers=https, **secure)
-    assert 'value="https://localhost/join/' in page.text
 
 
 def test_two_people_can_start_two_households(client, make_app):

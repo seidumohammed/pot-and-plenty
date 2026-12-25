@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "_form.html" import row %}
+{% block title %}Forgot your password | Pot &amp; Plenty{% endblock %}
+{% block main %}
+<h1>Forgot your password?</h1>
+<p class="lead">We will email you a link for choosing a new one.</p>
+<form class="panel narrow" method="post" novalidate>
+  {{ form.hidden_tag() }}
+  {{ row(form.email, type="email", maxlength=254, autocomplete="email") }}
+  <button type="submit">Email me a link</button>
+  <a class="cancel" href="{{ url_for('accounts.sign_in') }}">Cancel</a>
+</form>
+{% endblock %}

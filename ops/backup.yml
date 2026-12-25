@@ -1,0 +1,41 @@
+# Runs in a separate PRIVATE repository, never in this public one: the
+# backup files hold people's data. docs/open-accounts.md has the steps.
+# GitHub emails the owner of the repository when a run fails.
+name: backup
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    container: postgres:16
+    services:
+      check:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: check
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh backup.sh pot-and-plenty.dump
+        env:
+          SOURCE_URL: ${{ secrets.DATABASE_URL }}
+          CHECK_URL: postgresql://postgres:check@check:5432/postgres
+      - uses: actions/upload-artifact@v4
+        with:
+          name: database
+          path: pot-and-plenty.dump
+          retention-days: 14
+          if-no-files-found: error
+  site:
+    # A second look at the site, in case it cannot email its owner.
+    runs-on: ubuntu-latest
+    steps:
+      - run: >-
+          curl --fail --silent --show-error --max-time 120 --retry 3
+          --retry-all-errors https://pot-and-plenty.onrender.com/healthz

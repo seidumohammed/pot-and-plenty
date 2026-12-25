@@ -1,6 +1,6 @@
 # Pot & Plenty: meal planner and shopping list
 
-Status: approved on 24 December 2026, with the name Pot & Plenty. Stages 1 to 4 are built. The site has been live since 25 December 2026 at https://pot-and-plenty.onrender.com. On 25 December 2026 the goal changed: this is now a real app for the public, without a demo. Stage 5 has not started.
+Status: approved on 24 December 2026, with the name Pot & Plenty. Stages 1 to 5 are built. The site has been live since 25 December 2026 at https://pot-and-plenty.onrender.com. On 25 December 2026 the goal changed: this is now a real app for the public, without a demo. Accounts open on the live site once the steps in [docs/open-accounts.md](docs/open-accounts.md) are done. Stage 6 has not started.
 
 Pot & Plenty helps a household decide what to cook and what to buy. You choose meals for the week and say how many people are eating. The app adjusts each recipe, adds up the ingredients, takes away what is already at home and gives you one shopping list.
 
@@ -155,7 +155,7 @@ Each stage ends with passing tests, a browser check at desktop and phone size, a
 | 7. Cupboard and suggestions | What is at home, "use soon", ranked meal ideas | Ranking and SQL |
 | 8. Finish | Accessibility, speed and security checks, case study | Running a finished product |
 
-The site has been online since stage 2. Until stage 5 is finished, accounts stay closed there: visitors can browse recipes, change servings and try the ingredient reader, but nothing they type is saved.
+The site has been online since stage 2. Until the steps in `docs/open-accounts.md` are done, accounts stay closed there: visitors can browse recipes, change servings and try the ingredient reader, but nothing they type is saved.
 
 ## Rules that hold in every stage
 
@@ -177,7 +177,7 @@ Accounts open only when all of this works:
 - The database has a backup that has been restored once as a test.
 - The owner of the site is told when something breaks.
 
-This needs an email service. A web address of our own and a server that does not sleep are worth paying for once people rely on it.
+The code for all of this is ready. It needs an account with an email service, Brevo, and a private repository for backups. A web address of our own and a server that does not sleep are worth paying for once people rely on it.
 
 ## Design
 

@@ -8,21 +8,19 @@ import hashlib
 import secrets
 from datetime import UTC, datetime, timedelta
 
-from sqlalchemy import delete, func, select, update
+from sqlalchemy import delete, select, update
 
+from . import links
 from .models import (
     Household,
     Invitation,
     Member,
     PlannedMeal,
     Recipe,
-    SignInAttempt,
 )
 
 INVITATION_DAYS = 7
 MOST_INVITATIONS = 10
-MOST_ATTEMPTS = 10
-ATTEMPT_WINDOW = timedelta(minutes=15)
 
 
 def _hash(text):
@@ -33,30 +31,6 @@ def lock(db, *ids):
     """Make other changes to these households wait."""
     query = select(Household).where(Household.id.in_(ids))
     db.scalars(query.order_by(Household.id).with_for_update()).all()
-
-
-def may_try_sign_in(db, email):
-    """Count this try. After ten in 15 minutes, say no."""
-    now, key = datetime.now(UTC), _hash(email)
-    # One at a time for each address, so tries in parallel all count.
-    db.execute(select(func.pg_advisory_xact_lock(func.hashtext(key))))
-    db.execute(
-        delete(SignInAttempt).where(SignInAttempt.at < now - ATTEMPT_WINDOW)
-    )
-    tries = db.scalar(
-        select(func.count()).where(SignInAttempt.email_hash == key)
-    )
-    if tries < MOST_ATTEMPTS:
-        db.add(SignInAttempt(email_hash=key, at=now))
-    db.commit()
-    return tries < MOST_ATTEMPTS
-
-
-def forget_attempts(db, email):
-    """Start counting again after a correct password."""
-    db.execute(
-        delete(SignInAttempt).where(SignInAttempt.email_hash == _hash(email))
-    )
 
 
 def people(db, household_id):
@@ -92,10 +66,14 @@ def invite(db, household_id):
     return token
 
 
-def find_invitation(db, token, *, lock=False):
+def find_invitation(db, token):
     """Return the invitation if it still works, or None."""
+    return _open_invitation(db, Invitation.token_hash == _hash(token))
+
+
+def _open_invitation(db, wanted, *, lock=False):
     query = select(Invitation).where(
-        Invitation.token_hash == _hash(token),
+        wanted,
         Invitation.used_at.is_(None),
         Invitation.expires_at > datetime.now(UTC),
     )
@@ -111,14 +89,15 @@ def is_alone(db, member):
     return len(people(db, member.household_id)) == 1
 
 
-def join(db, token, member):
+def join(db, invitation_id, member):
     """Use an invitation for a new or existing member.
 
     Someone who is alone in a household brings recipes and plans along.
     Someone who shares a household has to leave it first. Returns
     whether they joined.
     """
-    invitation = find_invitation(db, token)
+    wanted = Invitation.id == invitation_id
+    invitation = _open_invitation(db, wanted)
     if invitation is None:
         return False
     old_id, new_id = member.household_id, invitation.household_id
@@ -126,7 +105,7 @@ def join(db, token, member):
         return False
     lock(db, *(i for i in (old_id, new_id) if i))
     # Look again. Somebody may have used the link while we waited.
-    invitation = find_invitation(db, token, lock=True)
+    invitation = _open_invitation(db, wanted, lock=True)
     if invitation is None or (old_id and not is_alone(db, member)):
         db.rollback()
         return False
@@ -164,6 +143,52 @@ def find_other(db, owner, member_id):
     )
 
 
+def _cancel_invitations(db, household_id):
+    db.execute(
+        delete(Invitation).where(
+            Invitation.household_id == household_id,
+            Invitation.used_at.is_(None),
+        )
+    )
+
+
+def next_owner(db, member):
+    """Return the longest-standing other person, if an owner goes."""
+    if not member.is_owner:
+        return None
+    query = select(Member).where(
+        Member.household_id == member.household_id, Member.id != member.id
+    )
+    return db.scalar(query.order_by(Member.created_at, Member.id).limit(1))
+
+
+def delete_account(db, member):
+    """Remove a person for good, and the household if it is empty.
+
+    Recipes and plans in a shared household stay with the others.
+    """
+    lock(db, member.household_id)
+    # Look again. They may have been removed or made owner meanwhile.
+    before = member.household_id
+    db.refresh(member)
+    if member.household_id != before:
+        db.rollback()
+        return False
+    alone, heir = is_alone(db, member), next_owner(db, member)
+    links.forget(db, member.email)
+    db.delete(member)
+    # The database allows one owner, so the old one goes first.
+    db.flush()
+    if heir:
+        heir.role = "owner"
+    if alone:
+        db.execute(delete(Household).where(Household.id == before))
+    else:
+        _cancel_invitations(db, before)
+    db.commit()
+    return True
+
+
 def send_away(db, member):
     """Move someone out to a household of their own.
 
@@ -177,11 +202,7 @@ def send_away(db, member):
     if member.household_id != old_id or member.is_owner:
         db.rollback()
         return False
-    db.execute(
-        delete(Invitation).where(
-            Invitation.household_id == old_id, Invitation.used_at.is_(None)
-        )
-    )
+    _cancel_invitations(db, old_id)
     start_own(member)
     db.commit()
     return True
