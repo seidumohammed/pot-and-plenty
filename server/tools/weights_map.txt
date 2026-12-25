@@ -1,0 +1,221 @@
+# food | unit | USDA food number | portion, exactly as USDA writes it
+# Foods with no fair match are left out. No weight is guessed.
+onion | cup | 170000 | cup, chopped
+onion | piece | 170000 | medium (2-1/2" dia)
+spring onion | cup | 170005 | cup, chopped
+spring onion | piece | 170005 | medium (4-1/8" long)
+shallot | tbsp | 170499 | tbsp chopped
+garlic | clove | 169230 | clove
+garlic | tsp | 169230 | tsp
+ginger | tsp | 169231 | tsp
+carrot | cup | 170393 | cup chopped
+carrot | piece | 170393 | medium
+celery | cup | 169988 | cup chopped
+celery | stick | 169988 | stalk, medium (7-1/2" - 8" long)
+potato | piece | 170026 | Potato medium (2-1/4" to 3-1/4" dia)
+sweet potato | cup | 168482 | cup, cubes
+sweet potato | piece | 168482 | sweetpotato, 5" long
+yam | cup | 170071 | cup, cubes
+cassava | cup | 169985 | cup
+cassava | piece | 169985 | root
+parsnip | cup | 170417 | cup slices
+turnip | cup | 170465 | cup, cubes
+turnip | piece | 170465 | medium
+swede | cup | 168454 | cup, cubes
+swede | piece | 168454 | medium
+beetroot | cup | 169145 | cup
+beetroot | piece | 169145 | beet (2" dia)
+radish | cup | 169276 | cup slices
+tomato | cup | 170457 | cup, chopped or sliced
+tomato | piece | 170457 | medium whole (2-3/5" dia)
+cherry tomato | cup | 170457 | cup cherry tomatoes
+cherry tomato | piece | 170457 | cherry
+cucumber | piece | 168409 | cucumber (8-1/4")
+courgette | cup | 169291 | cup, chopped
+courgette | piece | 169291 | medium
+aubergine | cup | 169228 | cup, cubes
+aubergine | piece | 169228 | eggplant, unpeeled (approx 1-1/4 lb)
+red pepper | cup | 170108 | cup, chopped
+red pepper | piece | 170108 | medium (approx 2-3/4" long, 2-1/2 dia.)
+green pepper | cup | 170427 | cup, chopped
+green pepper | piece | 170427 | medium (approx 2-3/4" long, 2-1/2" dia)
+jalapeno | piece | 168576 | pepper
+spinach | cup | 168462 | cup
+spinach | bunch | 168462 | bunch
+kale | cup | 168421 | cup
+cabbage | cup | 169975 | cup, chopped
+cabbage | piece | 169975 | head, medium (about 5-3/4" dia)
+cabbage | head | 169975 | head, medium (about 5-3/4" dia)
+red cabbage | cup | 169977 | cup, chopped
+red cabbage | piece | 169977 | head, medium (about 5" dia)
+red cabbage | head | 169977 | head, medium (about 5" dia)
+lettuce | cup | 169248 | cup shredded
+lettuce | piece | 169248 | head, medium (6" dia)
+lettuce | head | 169248 | head, medium (6" dia)
+rocket | cup | 169387 | cup
+broccoli | cup | 170379 | cup chopped
+cauliflower | cup | 169986 | cup chopped (1/2" pieces)
+cauliflower | piece | 169986 | head medium (5-6" dia.)
+cauliflower | head | 169986 | head medium (5-6" dia.)
+green bean | cup | 169961 | cup 1/2" pieces
+mangetout | cup | 170010 | cup, whole
+okra | cup | 169260 | cup
+asparagus | cup | 168389 | cup
+mushroom | cup | 169251 | cup, pieces or slices
+mushroom | piece | 169251 | medium
+butternut squash | cup | 169295 | cup, cubes
+pumpkin | cup | 168448 | cup (1" cubes)
+bean sprout | cup | 169957 | cup
+avocado | cup | 171705 | cup, cubes
+avocado | piece | 171705 | avocado, NS as to Florida or California
+parsley | cup | 170416 | cup chopped
+coriander | cup | 169997 | cup
+basil | tbsp | 172232 | tbsp, chopped
+mint | tbsp | 173474 | tbsp
+thyme | tsp | 173470 | tsp
+rosemary | tsp | 173473 | tsp
+chive | tbsp | 169994 | tbsp chopped
+lime | piece | 168155 | fruit (2" dia)
+orange | piece | 169097 | fruit (2-5/8" dia)
+apple | cup | 171688 | cup, quartered or chopped
+apple | piece | 171688 | medium (3" dia)
+banana | cup | 173944 | cup, mashed
+banana | piece | 173944 | medium (7" to 7-7/8" long)
+mango | cup | 169910 | cup pieces
+mango | piece | 169910 | fruit without refuse
+pineapple | cup | 169124 | cup, chunks
+pineapple | piece | 169124 | fruit
+strawberry | cup | 167762 | cup, whole
+strawberry | piece | 167762 | medium (1-1/4" dia)
+blueberry | cup | 171711 | cup
+raspberry | cup | 167755 | cup
+grape | cup | 174683 | cup
+pear | cup | 169118 | cup, cubes
+pear | piece | 169118 | medium
+peach | cup | 169928 | cup slices
+peach | piece | 169928 | medium (2-2/3" dia)
+papaya | cup | 169926 | cup 1" pieces
+watermelon | cup | 167765 | cup, diced
+pomegranate | piece | 169134 | pomegranate (4" dia)
+egg | piece | 171287 | large
+milk | cup | 171265 | cup
+butter | cup | 173410 | cup
+butter | stick | 173410 | stick
+double cream | cup | 170859 | cup, fluid (yields 2 cups whipped)
+single cream | cup | 170857 | cup
+sour cream | cup | 171257 | cup
+yogurt | cup | 171284 | cup (8 fl oz)
+buttermilk | cup | 170874 | cup
+cheddar | cup | 173414 | cup, shredded
+parmesan | cup | 171247 | cup
+mozzarella | cup | 170845 | cup, shredded
+feta | cup | 173420 | cup, crumbled
+cream cheese | cup | 173418 | cup
+ricotta | cup | 170851 | cup
+tofu | cup | 172475 | cup
+rice | cup | 168877 | cup
+brown rice | cup | 169703 | cup
+risotto rice | cup | 168879 | cup
+pasta | cup | 169736 | cup penne
+macaroni | cup | 169736 | cup elbows
+couscous | cup | 169699 | cup
+bulgur wheat | cup | 170688 | cup
+quinoa | cup | 168874 | cup
+pearl barley | cup | 170284 | cup
+rolled oats | cup | 173904 | cup
+polenta | cup | 168867 | cup
+tortilla | piece | 175037 | tortilla
+plain flour | cup | 168936 | cup
+self-raising flour | cup | 168895 | cup
+strong bread flour | cup | 168896 | cup
+wholemeal flour | cup | 168893 | cup
+cornflour | cup | 169698 | cup
+sugar | cup | 169655 | cup
+brown sugar | cup | 168833 | cup packed
+icing sugar | cup | 169656 | cup unsifted
+honey | cup | 169640 | cup
+maple syrup | cup | 169661 | cup
+baking powder | tsp | 172803 | tsp
+bicarbonate of soda | tsp | 175040 | tsp
+dried yeast | tsp | 175043 | tsp
+dried yeast | packet | 175043 | packet
+vanilla extract | tsp | 173471 | tsp
+cocoa powder | cup | 169593 | cup
+chocolate chip | cup | 167976 | cup chips (6 oz package)
+raisin | cup | 168165 | cup (not packed)
+sultana | cup | 168164 | cup (not packed)
+dried apricot | cup | 173941 | cup, halves
+date | piece | 168191 | date, pitted
+almond | cup | 170567 | cup, whole
+flaked almond | cup | 170567 | cup, sliced
+ground almond | cup | 170567 | cup, ground
+walnut | cup | 170187 | cup, chopped
+cashew | cup | 170571 | cup, halves and whole
+peanut | cup | 172430 | cup
+pecan | cup | 170182 | cup, chopped
+pistachio | cup | 170184 | cup
+pine nut | cup | 170591 | cup
+sesame seed | cup | 170150 | cup
+sunflower seed | cup | 170562 | cup
+pumpkin seed | cup | 170556 | cup
+peanut butter | cup | 172470 | cup
+tahini | tbsp | 170189 | tbsp
+jam | tbsp | 169641 | tbsp
+passata | cup | 170460 | cup
+tomato puree | cup | 170459 | cup
+sun-dried tomato | cup | 168567 | cup
+sun-dried tomato | piece | 168567 | piece
+coconut milk | cup | 170173 | cup
+chickpea | cup | 173801 | cup drained, rinsed
+sweetcorn | cup | 169214 | cup
+green lentil | cup | 172420 | cup
+lentil | cup | 172420 | cup
+red lentil | cup | 174284 | cup
+pea | cup | 170016 | cup
+caper | tbsp | 172238 | tbsp, drained
+olive oil | cup | 171413 | cup
+vegetable oil | cup | 171411 | cup
+sunflower oil | cup | 171017 | cup
+rapeseed oil | cup | 172336 | cup
+sesame oil | cup | 171016 | cup
+coconut oil | cup | 171412 | cup
+palm oil | cup | 171015 | cup
+soy sauce | cup | 174277 | cup
+fish sauce | tbsp | 174531 | tbsp
+oyster sauce | tbsp | 174529 | tbsp
+worcestershire sauce | cup | 171610 | cup
+hot sauce | tsp | 174527 | tsp
+ketchup | cup | 168556 | cup
+mayonnaise | cup | 171009 | cup
+mustard | cup | 172234 | cup
+balsamic vinegar | cup | 172241 | cup
+cider vinegar | cup | 173469 | cup
+vinegar | cup | 172237 | cup
+chicken stock | cup | 174536 | cup
+beef stock | cup | 171538 | cup
+vegetable stock | cup | 171583 | cup
+orange juice | cup | 169098 | cup
+lemon juice | cup | 167747 | cup
+lime juice | cup | 168156 | cup
+water | cup | 174158 | cup
+salt | tsp | 173468 | tsp
+black pepper | tsp | 170931 | tsp, ground
+white pepper | tsp | 170933 | tsp, ground
+cumin seed | tsp | 170923 | tsp, whole
+coriander seed | tsp | 170922 | tsp
+turmeric | tsp | 172231 | tsp
+paprika | tsp | 171329 | tsp
+chilli powder | tsp | 171319 | tsp
+cayenne pepper | tsp | 170932 | tsp
+ground cinnamon | tsp | 171320 | tsp
+ground ginger | tsp | 170926 | tsp
+nutmeg | tsp | 171326 | tsp
+ground clove | tsp | 171321 | tsp
+fennel seed | tsp | 171323 | tsp, whole
+curry powder | tsp | 170924 | tsp
+dried oregano | tsp | 171328 | tsp, leaves
+dried thyme | tsp | 170938 | tsp, leaves
+dried basil | tsp | 171317 | tsp, leaves
+garlic powder | tsp | 171325 | tsp
+onion powder | tsp | 171327 | tsp
+saffron | tsp | 170934 | tsp

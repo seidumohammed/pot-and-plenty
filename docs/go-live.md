@@ -1,0 +1,26 @@
+# Putting the site online
+
+Nothing here has been done yet. It needs three accounts that belong to you: GitHub, Neon and Render. The free plans are enough.
+
+This computer has no Docker, so the live image has never been built here. A check on GitHub called `live-image` builds it, starts it and opens the pages. Wait for that check to pass before using Render.
+
+## Steps
+
+1. **GitHub.** Put this folder in a new public repository. Wait for both checks, `server` and `live-image`, to pass on the Actions tab.
+2. **Neon.** Create a project called `pot-and-plenty` in Frankfurt. Copy its connection address with connection pooling switched off. The address contains a password, so keep it out of chat, screenshots and files.
+3. **Render.** Choose New, then Blueprint, and pick the repository. When Render asks for `DATABASE_URL`, paste the Neon address there.
+4. **Wait for the first start.** It creates the tables and adds the 40 recipes.
+
+## Check the live site
+
+- The home page shows 40 recipes.
+- Searching for "eggplant" finds aubergine dishes.
+- Changing the number of people changes the amounts.
+- There is no "Add a recipe" link, and `/recipes/new` says the page does not exist.
+- `/healthz` answers `{"status":"ok"}`.
+
+## Good to know
+
+- The free server sleeps after a quiet period. The next visitor waits up to a minute.
+- Never set `ALLOW_EDITING` on Render. There are no accounts yet, so anyone could change the recipes.
+- Each start adds sample recipes that are missing. It never changes one that is already there.

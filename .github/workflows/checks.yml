@@ -1,0 +1,60 @@
+name: checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: potandplenty
+          POSTGRES_PASSWORD: checks
+          POSTGRES_DB: potandplenty_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://potandplenty:checks@localhost:5432/potandplenty_test
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pycodestyle --max-line-length=79 --max-doc-length=72 --ignore=E203,W503 .
+      - run: pytest
+  live-image:
+    # Start the site the way the host does, then open it.
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: potandplenty
+          POSTGRES_PASSWORD: checks
+          POSTGRES_DB: potandplenty
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t site .
+      - run: >-
+          docker run -d --name site --network host -e SECRET_KEY=checks
+          -e DATABASE_URL=postgresql://potandplenty:checks@localhost:5432/potandplenty
+          site
+      - run: curl --fail --silent --retry 30 --retry-delay 2 --retry-connrefused http://localhost:10000/healthz
+      - run: curl --fail --silent http://localhost:10000/ | grep "40 recipes"
+      - name: Nobody can add recipes
+        run: test "$(curl --silent -o /dev/null -w '%{http_code}' http://localhost:10000/recipes/new)" = 404
+      - if: failure()
+        run: docker logs site

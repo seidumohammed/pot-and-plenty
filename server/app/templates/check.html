@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Check {{ recipe.title }} | Pot &amp; Plenty{% endblock %}
+{% block main %}
+<h1>{{ unclear|length }} line{{ "" if unclear|length == 1 else "s" }} to check</h1>
+<p class="lead">{{ recipe.title }} is saved. {% if unclear|length == 1 %}One line was not clear.{% else %}These lines were not clear.{% endif %} Change the wording, or keep a line as it is. A line you keep will not be added to other foods on a shopping list.</p>
+<form class="panel edit" method="post">
+  {{ form.hidden_tag() }}
+  {% for line in unclear %}
+  <fieldset class="unclear">
+    <legend>{{ line.text }}</legend>
+    <p class="why">{{ line.question }}</p>
+    <label class="choice"><input type="radio" name="choice-{{ line.id }}" value="again" checked> Use this wording</label>
+    <input type="text" name="text-{{ line.id }}" value="{{ line.text }}" maxlength="{{ longest }}" aria-label="New wording for {{ line.text }}">
+    <label class="choice"><input type="radio" name="choice-{{ line.id }}" value="keep"> Keep it as it is</label>
+  </fieldset>
+  {% endfor %}
+  <button type="submit">Save</button>
+  <a class="cancel" href="{{ url_for('recipes.show', slug=recipe.slug) }}">Do this later</a>
+</form>
+{% endblock %}

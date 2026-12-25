@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Pot &amp; Plenty{% endblock %}</title>
+  <meta name="description" content="{% block description %}Recipes you can resize for any number of people.{% endblock %}">
+  <meta name="htmx-config" content='{"includeIndicatorStyles": false, "allowEval": false, "historyCacheSize": 0, "selfRequestsOnly": true}'>
+  <script src="{{ url_for('static', filename='vendor/htmx.min.js') }}" defer></script>
+  <link rel="icon" href="{{ url_for('static', filename='icon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="{{ url_for('recipes.index') }}">Pot &amp; Plenty</a>
+    <nav aria-label="Main">
+      <a href="{{ url_for('recipes.index') }}"{% if request.blueprint == "recipes" %} aria-current="true"{% endif %}>Recipes</a>
+      <a href="{{ url_for('reader.read') }}"{% if request.blueprint == "reader" %} aria-current="true"{% endif %}>Read ingredients</a>
+    </nav>
+  </header>
+  <main id="main">
+    {% for message in get_flashed_messages() %}<p class="flash" role="status">{{ message }}</p>{% endfor %}
+    {% block main %}{% endblock %}</main>
+  <footer>
+    <p>A portfolio project. {% if not config.ALLOW_EDITING %}Nothing you type here is saved.{% else %}Editing is on for this computer.{% endif %}</p>
+    <p>Typical weights come from <a href="https://fdc.nal.usda.gov/">USDA FoodData Central</a>.
+      This site does not check for allergens. Always read the packet.</p>
+  </footer>
+</body>
+</html>

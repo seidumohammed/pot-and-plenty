@@ -1,0 +1,32 @@
+{% macro step(id, number, sign, words) %}
+{% if 1 <= number <= most %}
+<a class="step" id="{{ id }}" href="{{ url_for('recipes.show', slug=recipe.slug, serves=number) }}" aria-label="{{ words }}"
+   hx-get="{{ url_for('recipes.show', slug=recipe.slug, serves=number) }}" hx-target="#ingredients" hx-replace-url="true">{{ sign }}</a>
+{% else %}
+<span class="step off" aria-hidden="true">{{ sign }}</span>
+{% endif %}
+{% endmacro %}
+<h2 id="ingredients-title">Ingredients</h2>
+<div class="serves">
+  {{ step("fewer", serves - 1, "−", "One person fewer") }}
+  <p role="status">Serves <b>{{ serves }}</b></p>
+  {{ step("more", serves + 1, "+", "One person more") }}
+</div>
+<ul class="items">
+  {% for item in items %}
+  {% if item.status == "heading" %}
+  <li class="heading">{{ item.text }}</li>
+  {% elif not item.name or (item.status == "kept" and not item.amount) %}
+  <li><span class="whole">{{ item.text }}
+    {%- if item.unchanged %} <small>(amount not changed)</small>{% endif %}
+    {%- if item.status == "ask" and config.ALLOW_EDITING %} <a href="{{ url_for('recipes.check', slug=recipe.slug) }}">Check this line</a>{% endif %}</span></li>
+  {% else %}
+  <li><span class="amount">{{ item.amount }}</span>
+    <span><span class="food">{{ item.name }}</span>{% if item.note %}<small>{{ item.note }}</small>{% endif %}</span></li>
+  {% endif %}
+  {% endfor %}
+</ul>
+{% if serves != recipe.servings %}
+<p class="aside">Written for {{ recipe.servings }}. Cooking times and pan sizes may need to change too.
+  <a href="{{ url_for('recipes.show', slug=recipe.slug) }}">Back to {{ recipe.servings }}</a></p>
+{% endif %}

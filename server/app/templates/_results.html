@@ -1,0 +1,17 @@
+<p class="count" role="status">
+  {{- recipes|length }} recipe{{ "" if recipes|length == 1 else "s" -}}
+</p>
+{% if recipes %}
+<ul class="recipes">
+  {% for recipe in recipes %}
+  <li>
+    <a href="{{ url_for('recipes.show', slug=recipe.slug) }}">{{ recipe.title }}</a>
+    {% if config.ALLOW_EDITING and recipe.id in to_check %}<span class="tag">Check</span>{% endif %}
+    <p>{{ recipe.summary }}</p>
+    <p class="facts">{{ recipe.cuisine }}, {{ recipe.minutes }} minutes</p>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>Nothing matches all of that. Try one ingredient, or <a href="{{ url_for('recipes.index') }}">see every recipe</a>.</p>
+{% endif %}

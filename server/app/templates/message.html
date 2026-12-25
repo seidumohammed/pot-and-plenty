@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} | Pot &amp; Plenty{% endblock %}
+{% block main %}
+<h1>{{ title }}</h1>
+<p>{{ message }}</p>
+<p><a href="{{ url_for('recipes.index') }}">Back to the start</a></p>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>What are you cooking?</h1>
+<form class="find" method="get" action="{{ url_for('recipes.index') }}" role="search"
+      hx-get="{{ url_for('recipes.index') }}" hx-target="#results" hx-push-url="true"
+      hx-trigger="submit, change, input delay:300ms from:#q" hx-sync="this:replace">
+  <div class="grow">
+    <label for="q">Dish or ingredient</label>
+    <input id="q" name="q" type="search" value="{{ words }}" maxlength="100" autocomplete="off">
+  </div>
+  <div>
+    <label for="cuisine">Cuisine</label>
+    <select id="cuisine" name="cuisine">
+      <option value="">Any</option>
+      {% for name in cuisines %}
+      <option{% if name == cuisine %} selected{% endif %}>{{ name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <label class="choice"><input type="checkbox" name="quick" value="1"{% if quick %} checked{% endif %}> 30 minutes or less</label>
+  <button type="submit">Search</button>
+  {% if config.ALLOW_EDITING %}<a class="add" href="{{ url_for('recipes.new') }}">Add a recipe</a>{% endif %}
+</form>
+<section id="results" aria-label="Recipes">
+{% include "_results.html" %}
+</section>
+{% endblock %}

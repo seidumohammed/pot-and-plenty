@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ recipe.title }} | Pot &amp; Plenty{% endblock %}
+{% block description %}{{ recipe.summary }}{% endblock %}
+{% block main %}
+<h1>{{ recipe.title }}</h1>
+<p class="lead">{{ recipe.summary }}</p>
+<p class="facts">{{ recipe.cuisine }}, {{ recipe.minutes }} minutes
+  {%- if config.ALLOW_EDITING %}. <a href="{{ url_for('recipes.edit', slug=recipe.slug) }}">Edit recipe</a>{% endif %}</p>
+<div class="desk recipe">
+  <section id="ingredients" class="panel" aria-labelledby="ingredients-title">
+  {% include "_ingredients.html" %}
+  </section>
+  <section aria-labelledby="method-title">
+    <h2 id="method-title">Method</h2>
+    <ol class="steps">
+      {% for step in recipe.steps %}
+      <li>{{ step }}</li>
+      {% endfor %}
+    </ol>
+  </section>
+</div>
+{% endblock %}

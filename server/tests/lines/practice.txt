@@ -1,0 +1,201 @@
+# line | amount | unit | food     ("ask" means the reader should ask the person)
+1 onion, finely chopped | 1 | piece | onion
+300 g onions | 300 | g | onion
+half an onion | 1/2 | piece | onion
+1 large onion, peeled and roughly chopped | 1 | piece | onion
+2 medium onions (about 300g), sliced | 2 | piece | onion
+1 small brown onion, diced | 1 | piece | onion
+½ red onion, thinly sliced | 1/2 | piece | red onion
+2 bunches scallions, chopped | 2 | bunch | spring onion
+6 green onions | 6 | piece | spring onion
+4 shallots, halved | 4 | piece | shallot
+2 leeks, washed and sliced | 2 | piece | leek
+3 cloves garlic, minced | 3 | clove | garlic
+4 garlic cloves | 4 | clove | garlic
+1 garlic clove, crushed | 1 | clove | garlic
+1 head of garlic, halved | 1 | head | garlic
+1 bulb garlic | 1 | head | garlic
+1 tbsp grated fresh ginger | 1 | tbsp | ginger
+a thumb of ginger, sliced | 1 | piece | ginger
+2-inch piece of ginger, peeled | 1 | piece | ginger
+2-3 carrots | 3 | piece | carrot
+2 to 3 carrots, sliced | 3 | piece | carrot
+2–3 carrots | 3 | piece | carrot
+3 carrots (peeled) | 3 | piece | carrot
+1 celery stick, diced | 1 | stick | celery
+3 celery stalks | 3 | stick | celery
+2 ribs celery | 2 | stick | celery
+800g potatoes | 800 | g | potato
+2 lb potatoes, cut into chunks | 2 | lb | potato
+6 new potatoes | 6 | piece | potato
+500 g yam, peeled and cubed | 500 | g | yam
+1 cassava, about 600g | 1 | piece | cassava
+4 tomatoes | 4 | piece | tomato
+4 ripe tomatoes, chopped | 4 | piece | tomato
+2 large vine tomatoes | 2 | piece | tomato
+1 cup cherry tomatoes | 1 | cup | cherry tomato
+1 (400 g) tin chopped tomatoes | 1 | tin | chopped tomatoes
+1 x 400g tin chopped tomatoes | 1 | tin | chopped tomatoes
+2 400g cans chopped tomatoes | 2 | tin | chopped tomatoes
+a 400g tin of chopped tomatoes | 1 | tin | chopped tomatoes
+1 can (14.5 oz) diced tomatoes | 1 | tin | chopped tomatoes
+2 tins of tomatoes | 2 | tin | chopped tomatoes
+2 tbsp tomato puree | 2 | tbsp | tomato puree
+1 tablespoon tomato paste | 1 | tbsp | tomato puree
+700g jar passata | 1 | jar | passata
+6 sun-dried tomatoes, chopped | 6 | piece | sun-dried tomato
+2 courgettes, sliced into rounds | 2 | piece | courgette
+1 large zucchini | 1 | piece | courgette
+1 aubergine, cut into 2cm cubes | 1 | piece | aubergine
+1 green pepper | 1 | piece | green pepper
+1 green bell pepper, chopped | 1 | piece | green pepper
+3 peppers, mixed colours | 3 | piece | pepper
+1 red chilli, deseeded | 1 | piece | chilli
+2 green chillies | 2 | piece | chilli
+1 habanero, finely chopped | 1 | piece | scotch bonnet
+2 jalapeños, sliced | 2 | piece | jalapeno
+a handful of spinach | 1 | handful | spinach
+2 cups spinach leaves | 2 | cup | spinach
+a large handful of rocket | 1 | handful | rocket
+¼ white cabbage, shredded | 1/4 | piece | cabbage
+quarter of a cabbage | 1/4 | piece | cabbage
+2 pak choi, halved | 2 | piece | pak choi
+1 iceberg lettuce, shredded | 1 | piece | lettuce
+2 heads of lettuce | 2 | head | lettuce
+1 small cauliflower | 1 | piece | cauliflower
+200g okra, trimmed | 200 | g | okra
+250 g chestnut mushrooms, quartered | 250 | g | mushroom
+8 oz mushrooms | 8 | oz | mushroom
+1 cup frozen peas | 1 | cup | pea
+100g frozen peas, defrosted | 100 | g | pea
+200g sweetcorn, drained | 200 | g | sweetcorn
+2 corn on the cob | 2 | piece | corn on the cob
+50g black olives, pitted | 50 | g | olive
+2 tbsp chopped parsley | 2 | tbsp | parsley
+small handful of parsley, chopped | 1 | handful | parsley
+1 bunch coriander | 1 | bunch | coriander
+¼ cup chopped cilantro | 1/4 | cup | coriander
+handful of basil leaves, torn | 1 | handful | basil
+10 basil leaves | 10 | piece | basil
+3 sprigs rosemary | 3 | sprig | rosemary
+2 sprigs of fresh thyme | 2 | sprig | thyme
+10 curry leaves | 10 | piece | curry leaf
+1 lemon, cut into wedges | 1 | piece | lemon
+juice of half a lemon | 1/2 | piece | lemon
+zest of 1 orange | 1 | piece | orange
+zest and juice of 1 lime | 1 | piece | lime
+1 lime, juiced | 1 | piece | lime
+2 tbsp lemon juice | 2 | tbsp | lemon juice
+1 tbsp freshly squeezed lime juice | 1 | tbsp | lime juice
+2 apples, peeled, cored and diced | 2 | piece | apple
+1 ripe mango | 1 | piece | mango
+a dozen strawberries | 12 | piece | strawberry
+2 eggs | 2 | piece | egg
+2 large eggs, lightly beaten | 2 | piece | egg
+a dozen eggs | 12 | piece | egg
+3 egg whites | 3 | piece | egg
+250ml milk | 250 | ml | milk
+250 ml (1 cup) milk | 250 | ml | milk
+1 litre milk | 1 | l | milk
+1 pint milk | 1 | pint | milk
+100g unsalted butter, cubed | 100 | g | butter
+2 sticks butter, softened | 2 | stick | butter
+a knob of butter | 1 | knob | butter
+butter, for greasing | | | butter
+200ml heavy cream | 200 | ml | double cream
+300ml pot double cream | 1 | tub | double cream
+200g crème fraîche | 200 | g | creme fraiche
+1 cup plain yogurt | 1 | cup | yogurt
+200 g Greek-style yogurt | 200 | g | greek yogurt
+500g tub natural yoghurt | 1 | tub | yogurt
+100 g cheddar cheese, grated | 100 | g | cheddar
+2 oz parmesan cheese | 2 | oz | parmesan
+30g Parmesan, finely grated, plus extra to serve | 30 | g | parmesan
+125g mozzarella, drained | 125 | g | mozzarella
+100g feta cheese, crumbled | 100 | g | feta
+225g paneer, cubed | 225 | g | paneer
+400g firm tofu, pressed | 400 | g | tofu
+2 chicken breasts, sliced | 2 | piece | chicken breast
+500g boneless, skinless chicken thighs | 500 | g | chicken thigh
+600g chicken thighs, cut into chunks | 600 | g | chicken thigh
+1 whole chicken, jointed | 1 | piece | whole chicken
+500g beef mince | 500 | g | minced beef
+500g lean minced beef | 500 | g | minced beef
+1kg braising steak, diced | 1 | kg | beef
+500 g diced lamb | 500 | g | lamb
+1kg goat meat, cut into pieces | 1 | kg | goat meat
+6 pork sausages | 6 | piece | sausage
+4 slices bacon, chopped | 4 | slice | bacon
+100g chorizo, diced | 100 | g | chorizo
+4 salmon fillets | 4 | piece | salmon
+4 x 150g cod fillets | 4 | piece | cod
+200g shrimp, peeled and deveined | 200 | g | prawn
+2 smoked mackerel fillets, flaked | 2 | piece | smoked mackerel
+1 tin tuna in spring water, drained | 1 | tin | tuna
+200g rice | 200 | g | rice
+2 cups jasmine rice | 2 | cup | jasmine rice
+1 1/2 cups basmati rice | 3/2 | cup | basmati rice
+350 g arborio rice | 350 | g | risotto rice
+300g penne pasta | 300 | g | pasta
+12 oz spaghetti | 12 | oz | spaghetti
+200g dried rice noodles | 200 | g | rice noodle
+2 nests of egg noodles | 2 | nest | egg noodle
+150g couscous | 150 | g | couscous
+1 cup rolled oats | 1 | cup | rolled oats
+4 slices sourdough bread | 4 | slice | bread
+1 loaf crusty bread, to serve | 1 | loaf | bread
+4 naan breads, to serve | 4 | piece | naan
+4 burger buns, toasted | 4 | piece | burger bun
+320g sheet puff pastry | 1 | sheet | puff pastry
+1 pack filo pastry | 1 | packet | filo pastry
+250g plain flour, plus extra for dusting | 250 | g | plain flour
+1½ cups flour | 3/2 | cup | plain flour
+1 cup (125 g) all-purpose flour, sifted | 1 | cup | plain flour
+2 cups plus 2 tablespoons flour | 34 | tbsp | plain flour
+1 tbsp cornstarch | 1 | tbsp | cornflour
+1 cup granulated sugar | 1 | cup | sugar
+50 g light brown sugar | 50 | g | brown sugar
+1/3 cup caster sugar | 1/3 | cup | caster sugar
+2 teaspoons sugar | 2 | tsp | sugar
+2 Tbsp. honey | 2 | tbsp | honey
+1 tsp baking soda | 1 | tsp | bicarbonate of soda
+1½ tsp baking powder | 3/2 | tsp | baking powder
+1 packet dried yeast | 1 | packet | dried yeast
+50g cocoa powder | 50 | g | cocoa powder
+200g chocolate chips | 200 | g | chocolate chip
+1 cup walnuts, chopped | 1 | cup | walnut
+50g flaked almonds, toasted | 50 | g | flaked almond
+3 tbsp peanut butter | 3 | tbsp | peanut butter
+1 cup ground egusi | 1 | cup | egusi
+400ml tin coconut milk | 1 | tin | coconut milk
+200ml coconut milk | 200 | ml | coconut milk
+400g can kidney beans, drained | 1 | tin | kidney bean
+2 tins black beans, rinsed and drained | 2 | tin | black bean
+1 cup black-eyed peas, soaked overnight | 1 | cup | black-eyed bean
+1 cup dried red lentils | 1 | cup | red lentil
+2 tbsp olive oil | 2 | tbsp | olive oil
+2 tablespoons extra virgin olive oil | 2 | tbsp | olive oil
+olive oil | | | olive oil
+1 tbsp oil | 1 | tbsp | vegetable oil
+100ml palm oil | 100 | ml | palm oil
+1-2 tsp hot sauce | 2 | tsp | hot sauce
+1 tbsp red wine vinegar | 1 | tbsp | red wine vinegar
+1 litre vegetable stock | 1 | l | vegetable stock
+2 stock cubes, crumbled | 2 | piece | stock cube
+150ml dry white wine | 150 | ml | white wine
+1 tsp salt | 1 | tsp | salt
+salt, to taste | | | salt
+a generous pinch of salt | 1 | pinch | salt
+2 pinches of salt | 2 | pinch | salt
+1/2 teaspoon freshly ground black pepper | 1/2 | tsp | black pepper
+2 tsp cumin seeds | 2 | tsp | cumin seed
+1 tsp ground coriander | 1 | tsp | ground coriander
+1 tsp dried chilli flakes | 1 | tsp | chilli flakes
+1 cinnamon stick | 1 | piece | cinnamon stick
+2 tsp curry powder | 2 | tsp | curry powder
+3 whole cloves | 3 | piece | clove
+2 tbsp miso paste | ask | |
+500g dragon fruit | ask | |
+FOR THE SAUCE | ask | |
+your favourite toppings | ask | |
+1 tin | ask | |

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% set heading = "Edit " ~ recipe.title if recipe else "Add a recipe" %}
+{% block title %}{{ heading }} | Pot &amp; Plenty{% endblock %}
+{% macro row(field) %}
+<div class="row">
+  {{ field.label }}
+  {{ field(**dict(kwargs, **({"aria-invalid": "true", "aria-describedby": field.id ~ "-error"} if field.errors else {}))) }}
+  {% if field.errors %}<p class="error" id="{{ field.id }}-error">{{ field.errors[0] }}</p>{% endif %}
+</div>
+{% endmacro %}
+{% block main %}
+<h1>{{ heading }}</h1>
+{% if form.errors %}<p class="error" role="alert">Please fix the marked boxes. Nothing has been saved yet.</p>{% endif %}
+<form class="panel edit" method="post" novalidate>
+  {{ form.hidden_tag() }}
+  {{ row(form.title, maxlength=80) }}
+  {{ row(form.summary, maxlength=200) }}
+  <div class="trio">
+    {{ row(form.cuisine, maxlength=40) }}
+    {{ row(form.minutes, type="number", min=1, max=1440) }}
+    {{ row(form.servings, type="number", min=1, max=50) }}
+  </div>
+  {{ row(form.ingredients, rows=12, spellcheck="false") }}
+  <fieldset>
+    <legend>{{ form.measures.label.text }}</legend>
+    {% for option in form.measures %}<label class="choice">{{ option }} {{ option.label.text }}</label>{% endfor %}
+  </fieldset>
+  {{ row(form.method, rows=8) }}
+  <button type="submit">Save recipe</button>
+  {% if recipe %}
+  <a class="cancel" href="{{ url_for('recipes.show', slug=recipe.slug) }}">Cancel</a>
+  <a class="cancel" href="{{ url_for('recipes.delete', slug=recipe.slug) }}">Delete recipe</a>
+  {% else %}
+  <a class="cancel" href="{{ url_for('recipes.index') }}">Cancel</a>
+  {% endif %}
+</form>
+{% endblock %}

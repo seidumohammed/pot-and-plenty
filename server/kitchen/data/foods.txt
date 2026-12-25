@@ -1,0 +1,282 @@
+# name | aisle | other names, separated by commas
+# Plurals are worked out by the code. A name listed here is one thing to buy.
+onion | Vegetables | brown onion, white onion, yellow onion
+red onion | Vegetables |
+spring onion | Vegetables | scallion, green onion, salad onion
+shallot | Vegetables | banana shallot
+leek | Vegetables |
+garlic | Vegetables |
+ginger | Vegetables | root ginger, fresh ginger, fresh root ginger, ginger root
+carrot | Vegetables |
+celery | Vegetables |
+potato | Vegetables | floury potato, waxy potato, new potato, baking potato
+sweet potato | Vegetables |
+yam | Vegetables |
+cassava | Vegetables | yuca, manioc
+parsnip | Vegetables |
+turnip | Vegetables |
+swede | Vegetables | rutabaga
+beetroot | Vegetables | beet
+radish | Vegetables |
+tomato | Vegetables | plum tomato, vine tomato
+cherry tomato | Vegetables | grape tomato
+cucumber | Vegetables |
+courgette | Vegetables | zucchini
+aubergine | Vegetables | eggplant, garden egg
+red pepper | Vegetables | red bell pepper, red capsicum
+green pepper | Vegetables | green bell pepper, green capsicum
+yellow pepper | Vegetables | yellow bell pepper, yellow capsicum
+pepper | Vegetables | bell pepper, capsicum, sweet pepper
+chilli | Vegetables | chilli pepper, red chilli, green chilli, chili, red chili, green chili, chile, bird's eye chilli
+scotch bonnet | Vegetables | scotch bonnet pepper, scotch bonnet chilli, habanero
+jalapeno | Vegetables | jalapeño, jalapeno pepper, jalapeño pepper
+spinach | Vegetables | baby spinach, spinach leaf
+kale | Vegetables | curly kale
+cabbage | Vegetables | white cabbage, green cabbage
+red cabbage | Vegetables |
+chinese cabbage | Vegetables | napa cabbage, chinese leaf
+pak choi | Vegetables | bok choy, bok choi
+lettuce | Vegetables | iceberg lettuce, romaine lettuce, little gem lettuce
+rocket | Vegetables | arugula
+broccoli | Vegetables |
+cauliflower | Vegetables |
+green bean | Vegetables | french bean, runner bean, string bean
+mangetout | Vegetables | snow pea
+okra | Vegetables |
+asparagus | Vegetables |
+mushroom | Vegetables | button mushroom, chestnut mushroom, cremini mushroom
+butternut squash | Vegetables |
+pumpkin | Vegetables |
+corn on the cob | Vegetables | ear of corn, corn cob
+bean sprout | Vegetables | beansprout
+plantain | Vegetables | ripe plantain, green plantain
+avocado | Vegetables |
+olive | Tins and jars | black olive, green olive, kalamata olive
+parsley | Fresh herbs | fresh parsley, flat-leaf parsley, flat leaf parsley, parsley leaf
+coriander | Fresh herbs | fresh coriander, coriander leaf, cilantro, fresh cilantro
+basil | Fresh herbs | fresh basil, basil leaf
+mint | Fresh herbs | fresh mint, mint leaf
+thyme | Fresh herbs | fresh thyme, thyme leaf
+rosemary | Fresh herbs | fresh rosemary
+dill | Fresh herbs | fresh dill
+chive | Fresh herbs | fresh chive
+sage | Fresh herbs | fresh sage, sage leaf
+lemongrass | Fresh herbs | lemon grass
+curry leaf | Fresh herbs |
+lemon | Fruit |
+lime | Fruit |
+orange | Fruit |
+apple | Fruit | cooking apple, eating apple, bramley apple
+banana | Fruit |
+mango | Fruit |
+pineapple | Fruit |
+strawberry | Fruit |
+blueberry | Fruit |
+raspberry | Fruit |
+grape | Fruit |
+pear | Fruit |
+peach | Fruit |
+pomegranate | Fruit | pomegranate seed
+papaya | Fruit | pawpaw
+watermelon | Fruit |
+egg | Dairy and eggs | free-range egg, egg yolk, egg white
+milk | Dairy and eggs | whole milk, semi-skimmed milk, skimmed milk
+butter | Dairy and eggs | unsalted butter, salted butter
+double cream | Dairy and eggs | heavy cream, whipping cream, heavy whipping cream
+single cream | Dairy and eggs | light cream
+sour cream | Dairy and eggs | soured cream
+creme fraiche | Dairy and eggs | crème fraîche
+yogurt | Dairy and eggs | natural yogurt, plain yogurt, yoghurt, natural yoghurt, plain yoghurt
+greek yogurt | Dairy and eggs | greek yoghurt, greek-style yogurt
+buttermilk | Dairy and eggs |
+cheddar | Dairy and eggs | cheddar cheese, mature cheddar
+parmesan | Dairy and eggs | parmesan cheese, parmigiano reggiano
+mozzarella | Dairy and eggs | mozzarella cheese
+feta | Dairy and eggs | feta cheese
+cream cheese | Dairy and eggs | soft cheese
+ricotta | Dairy and eggs | ricotta cheese
+paneer | Dairy and eggs |
+halloumi | Dairy and eggs | halloumi cheese
+tofu | Dairy and eggs | firm tofu
+chicken breast | Meat and fish | skinless chicken breast, boneless chicken breast, skinless boneless chicken breast, boneless skinless chicken breast
+chicken thigh | Meat and fish | skinless chicken thigh, boneless chicken thigh, skinless boneless chicken thigh, boneless skinless chicken thigh
+chicken drumstick | Meat and fish |
+chicken wing | Meat and fish |
+whole chicken | Meat and fish | chicken
+minced beef | Meat and fish | beef mince, ground beef
+beef | Meat and fish | stewing beef, braising steak, stewing steak, beef chuck
+steak | Meat and fish | sirloin steak, rump steak
+minced lamb | Meat and fish | lamb mince, ground lamb
+lamb | Meat and fish | lamb shoulder, lamb leg, diced lamb, leg of lamb
+goat meat | Meat and fish | goat
+minced turkey | Meat and fish | turkey mince, ground turkey
+pork | Meat and fish | pork shoulder, pork belly, pork loin
+sausage | Meat and fish | pork sausage
+bacon | Meat and fish | streaky bacon, smoked bacon, back bacon
+chorizo | Meat and fish |
+salmon | Meat and fish | salmon fillet
+cod | Meat and fish | cod fillet, cod loin
+tilapia | Meat and fish | tilapia fillet
+smoked mackerel | Meat and fish | smoked mackerel fillet
+prawn | Meat and fish | shrimp, king prawn, raw prawn, raw king prawn
+mussel | Meat and fish |
+rice | Rice, pasta and grains | long-grain rice, long grain rice, white rice
+basmati rice | Rice, pasta and grains |
+jasmine rice | Rice, pasta and grains |
+brown rice | Rice, pasta and grains |
+risotto rice | Rice, pasta and grains | arborio rice
+spaghetti | Rice, pasta and grains |
+pasta | Rice, pasta and grains | dried pasta, penne, fusilli, penne pasta, rigatoni
+macaroni | Rice, pasta and grains |
+lasagne sheet | Rice, pasta and grains | lasagna sheet, lasagne, lasagna noodle
+egg noodle | Rice, pasta and grains |
+rice noodle | Rice, pasta and grains |
+couscous | Rice, pasta and grains |
+bulgur wheat | Rice, pasta and grains | bulgur, bulgar wheat
+quinoa | Rice, pasta and grains |
+pearl barley | Rice, pasta and grains |
+rolled oats | Rice, pasta and grains | oats, porridge oats, oatmeal
+polenta | Rice, pasta and grains |
+bread | Bakery | white bread, wholemeal bread, sourdough bread, crusty bread
+breadcrumb | Bakery | fresh breadcrumb, dried breadcrumb
+panko | Bakery | panko breadcrumb
+tortilla | Bakery | flour tortilla, corn tortilla, tortilla wrap
+naan | Bakery | naan bread
+pitta | Bakery | pitta bread, pita, pita bread
+burger bun | Bakery | hamburger bun
+puff pastry | Bakery |
+filo pastry | Bakery | phyllo pastry, phyllo dough
+plain flour | Baking | flour, all-purpose flour, all purpose flour
+self-raising flour | Baking | self raising flour, self-rising flour
+strong bread flour | Baking | bread flour, strong white flour, strong white bread flour
+wholemeal flour | Baking | whole wheat flour, whole-wheat flour
+cornflour | Baking | cornstarch, corn starch
+sugar | Baking | white sugar, granulated sugar
+caster sugar | Baking | superfine sugar, golden caster sugar
+brown sugar | Baking | light brown sugar, dark brown sugar, soft brown sugar, light soft brown sugar, muscovado sugar
+icing sugar | Baking | powdered sugar, confectioners' sugar
+honey | Baking | runny honey, clear honey
+maple syrup | Baking |
+golden syrup | Baking |
+baking powder | Baking |
+bicarbonate of soda | Baking | baking soda, bicarb
+dried yeast | Baking | yeast, instant yeast, active dry yeast, fast-action yeast, fast-action dried yeast
+vanilla extract | Baking | vanilla essence, vanilla
+cocoa powder | Baking | unsweetened cocoa powder, cocoa
+dark chocolate | Baking | plain chocolate, bittersweet chocolate
+milk chocolate | Baking |
+chocolate chip | Baking |
+desiccated coconut | Baking | shredded coconut
+raisin | Baking |
+sultana | Baking |
+dried apricot | Baking |
+date | Baking | medjool date
+almond | Nuts and seeds | whole almond
+flaked almond | Nuts and seeds | sliced almond
+ground almond | Nuts and seeds | almond flour, almond meal
+walnut | Nuts and seeds | walnut half
+cashew | Nuts and seeds | cashew nut
+peanut | Nuts and seeds | roasted peanut, groundnut
+pecan | Nuts and seeds |
+pistachio | Nuts and seeds |
+pine nut | Nuts and seeds |
+sesame seed | Nuts and seeds |
+sunflower seed | Nuts and seeds |
+pumpkin seed | Nuts and seeds |
+chia seed | Nuts and seeds |
+egusi | Nuts and seeds | egusi seed, ground egusi
+peanut butter | Tins and jars | groundnut paste, smooth peanut butter, crunchy peanut butter
+tahini | Tins and jars |
+jam | Tins and jars | strawberry jam, raspberry jam
+chopped tomatoes | Tins and jars | chopped tomato, tinned tomato, canned tomato, tinned chopped tomato, diced tomato, canned diced tomato
+passata | Tins and jars | tomato passata
+tomato puree | Tins and jars | tomato purée, tomato paste
+sun-dried tomato | Tins and jars | sundried tomato
+coconut milk | Tins and jars | full-fat coconut milk
+coconut cream | Tins and jars |
+chickpea | Tins and jars | garbanzo bean, cooked chickpea
+kidney bean | Tins and jars | red kidney bean
+black bean | Tins and jars |
+black-eyed bean | Tins and jars | black-eyed pea, black eyed pea, black eyed bean
+cannellini bean | Tins and jars | white bean
+butter bean | Tins and jars | lima bean
+baked beans | Tins and jars | baked bean
+red lentil | Rice, pasta and grains | split red lentil
+green lentil | Rice, pasta and grains | brown lentil, puy lentil
+lentil | Rice, pasta and grains |
+sweetcorn | Tins and jars | corn kernel, sweetcorn kernel, corn
+tuna | Tins and jars | tinned tuna, canned tuna
+sardine | Tins and jars |
+anchovy | Tins and jars | anchovy fillet
+caper | Tins and jars |
+gherkin | Tins and jars | pickle
+pea | Frozen | frozen pea, garden pea, petits pois
+olive oil | Oils and sauces | extra virgin olive oil, extra-virgin olive oil
+vegetable oil | Oils and sauces | oil, neutral oil, cooking oil
+sunflower oil | Oils and sauces |
+rapeseed oil | Oils and sauces | canola oil
+sesame oil | Oils and sauces | toasted sesame oil
+coconut oil | Oils and sauces |
+palm oil | Oils and sauces | red palm oil
+soy sauce | Oils and sauces | light soy sauce, dark soy sauce
+fish sauce | Oils and sauces |
+oyster sauce | Oils and sauces |
+worcestershire sauce | Oils and sauces |
+hot sauce | Oils and sauces | tabasco, sriracha
+ketchup | Oils and sauces | tomato ketchup
+mayonnaise | Oils and sauces |
+dijon mustard | Oils and sauces |
+wholegrain mustard | Oils and sauces | whole grain mustard
+mustard | Oils and sauces | english mustard
+white wine vinegar | Oils and sauces |
+red wine vinegar | Oils and sauces |
+balsamic vinegar | Oils and sauces |
+rice vinegar | Oils and sauces | rice wine vinegar
+cider vinegar | Oils and sauces | apple cider vinegar
+vinegar | Oils and sauces | white vinegar, malt vinegar
+chicken stock | Oils and sauces | chicken broth
+beef stock | Oils and sauces | beef broth
+vegetable stock | Oils and sauces | vegetable broth, veg stock
+stock cube | Oils and sauces | vegetable stock cube, chicken stock cube, beef stock cube, bouillon cube
+red wine | Drinks | dry red wine
+white wine | Drinks | dry white wine
+orange juice | Drinks |
+lemon juice | Fruit | fresh lemon juice, freshly squeezed lemon juice
+lime juice | Fruit | fresh lime juice, freshly squeezed lime juice
+coffee | Drinks | instant coffee
+water | At home | cold water, warm water, boiling water, hot water, lukewarm water
+ice cube | At home |
+salt | Spices | sea salt, table salt, kosher salt, flaky sea salt, sea salt flake
+black pepper | Spices | ground black pepper, freshly ground black pepper, black peppercorn, peppercorn
+white pepper | Spices | ground white pepper
+ground cumin | Spices | cumin
+cumin seed | Spices |
+ground coriander | Spices |
+coriander seed | Spices |
+turmeric | Spices | ground turmeric
+paprika | Spices | sweet paprika
+smoked paprika | Spices |
+chilli powder | Spices | chili powder
+chilli flakes | Spices | dried chilli flake, chili flake, red pepper flake, crushed red pepper flake, chilli flake
+cayenne pepper | Spices | cayenne
+ground cinnamon | Spices | cinnamon
+cinnamon stick | Spices |
+ground ginger | Spices |
+nutmeg | Spices | ground nutmeg
+clove | Spices | whole clove
+ground clove | Spices |
+cardamom pod | Spices | green cardamom pod, cardamom
+star anise | Spices |
+mustard seed | Spices | black mustard seed
+fennel seed | Spices |
+garam masala | Spices |
+curry powder | Spices | medium curry powder, mild curry powder
+dried oregano | Spices | oregano
+dried thyme | Spices |
+dried basil | Spices |
+mixed herbs | Spices | dried mixed herb, italian seasoning, italian herb
+bay leaf | Spices | dried bay leaf
+five spice | Spices | chinese five spice, five-spice powder, chinese five-spice powder
+garlic powder | Spices | garlic granule
+onion powder | Spices |
+saffron | Spices | saffron thread, saffron strand

@@ -1,0 +1,17 @@
+# Render reads this file to create the live site. The database is on Neon,
+# because Render's own free database is deleted after about 30 days.
+services:
+  - type: web
+    name: pot-and-plenty
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false # Render asks for this once. Paste the Neon address.
+      # ALLOW_EDITING is left out on purpose, so nobody can change recipes.

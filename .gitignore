@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+
+# Private practice notes, kept on this computer only.
+docs/interview-notes-*.md

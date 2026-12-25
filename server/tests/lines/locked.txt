@@ -1,0 +1,101 @@
+# line | amount | unit | food     ("ask" means the reader should ask the person)
+2 onions, thinly sliced | 2 | piece | onion
+1 large red onion, finely diced | 1 | piece | red onion
+4 spring onions, trimmed and sliced on the diagonal | 4 | piece | spring onion
+3 fat garlic cloves, crushed | 3 | clove | garlic
+2 cloves of garlic, minced | 2 | clove | garlic
+a thumb-sized piece of ginger, grated | 1 | piece | ginger
+2.5cm piece fresh ginger, peeled and finely chopped | 1 | piece | ginger
+500g carrots, peeled and cut into batons | 500 | g | carrot
+2 sticks of celery, chopped | 2 | stick | celery
+1kg floury potatoes, peeled and quartered | 1 | kg | potato
+2 medium sweet potatoes (about 400 g), cubed | 2 | piece | sweet potato
+400 g tin chopped tomatoes | 1 | tin | chopped tomatoes
+2 x 400g tins chopped tomatoes | 2 | tin | chopped tomatoes
+1 (14 oz) can diced tomatoes | 1 | tin | chopped tomatoes
+250g cherry tomatoes, halved | 250 | g | cherry tomato
+1/2 cucumber, deseeded and sliced | 1/2 | piece | cucumber
+half a red cabbage, shredded | 1/2 | piece | red cabbage
+1 red pepper, deseeded and sliced | 1 | piece | red pepper
+2 bell peppers, any colour, diced | 2 | piece | pepper
+1-2 red chillies, finely chopped | 2 | piece | chilli
+1 scotch bonnet, left whole | 1 | piece | scotch bonnet
+200 g baby spinach | 200 | g | spinach
+2 large handfuls of kale, tough stalks removed | 2 | handful | kale
+1 head of broccoli, cut into florets | 1 | head | broccoli
+150g green beans, topped and tailed | 150 | g | green bean
+300 g mushrooms, sliced | 300 | g | mushroom
+1 butternut squash, about 1 kg | 1 | piece | butternut squash
+3 ripe plantains, peeled | 3 | piece | plantain
+2 ripe avocados, stoned and mashed | 2 | piece | avocado
+a small bunch of coriander, roughly chopped | 1 | bunch | coriander
+1 bunch fresh parsley | 1 | bunch | parsley
+2 tbsp chopped fresh mint | 2 | tbsp | mint
+a few sprigs of thyme | | | thyme
+1 stalk lemongrass, bruised | 1 | stick | lemongrass
+juice of 1 lemon | 1 | piece | lemon
+finely grated zest and juice of 2 limes | 2 | piece | lime
+2 bananas, mashed | 2 | piece | banana
+3 large free-range eggs, beaten | 3 | piece | egg
+1 egg yolk | 1 | piece | egg
+300ml whole milk | 300 | ml | milk
+1 cup (240 ml) milk | 1 | cup | milk
+½ cup unsalted butter, softened | 1/2 | cup | butter
+1 stick butter, melted | 1 | stick | butter
+50g butter, plus extra for greasing | 50 | g | butter
+150 ml double cream | 150 | ml | double cream
+4 tablespoons Greek yogurt, to serve | 4 | tbsp | greek yogurt
+75g mature cheddar, grated | 75 | g | cheddar
+1/4 cup freshly grated Parmesan | 1/4 | cup | parmesan
+1 x 125g ball mozzarella, torn | 1 | piece | mozzarella
+200g block feta, crumbled | 1 | piece | feta
+4 skinless, boneless chicken breasts | 4 | piece | chicken breast
+8 chicken thighs, bone in | 8 | piece | chicken thigh
+1.5 kg whole chicken | 3/2 | kg | whole chicken
+1 lb ground beef | 1 | lb | minced beef
+1 lb 2 oz stewing beef, cubed | 18 | oz | beef
+6 rashers smoked bacon | 6 | slice | bacon
+2 salmon fillets, skin on | 2 | piece | salmon
+180g raw king prawns, peeled | 180 | g | prawn
+300g basmati rice, rinsed | 300 | g | basmati rice
+1½ cups long-grain rice | 3/2 | cup | rice
+350g dried spaghetti | 350 | g | spaghetti
+200g dried pasta, such as penne | 200 | g | pasta
+9 lasagne sheets | 9 | piece | lasagne sheet
+2 slices of bread, crusts removed | 2 | slice | bread
+50g fresh breadcrumbs | 50 | g | breadcrumb
+8 small flour tortillas, warmed | 8 | piece | tortilla
+1 sheet ready-rolled puff pastry | 1 | sheet | puff pastry
+2 1/4 cups all-purpose flour | 9/4 | cup | plain flour
+225g/8oz self-raising flour | 225 | g | self-raising flour
+2 tbsp cornflour mixed with 2 tbsp water | 2 | tbsp | cornflour
+3/4 cup packed brown sugar | 3/4 | cup | brown sugar
+100g caster sugar | 100 | g | caster sugar
+1 tbsp runny honey | 1 | tbsp | honey
+1 heaped tsp baking powder | 1 | tsp | baking powder
+1 tsp. vanilla extract | 1 | tsp | vanilla extract
+7g sachet fast-action dried yeast | 1 | packet | dried yeast
+100g dark chocolate (70% cocoa solids), chopped | 100 | g | dark chocolate
+two tablespoons sesame seeds, toasted | 2 | tbsp | sesame seed
+30g pine nuts | 30 | g | pine nut
+1 heaped tablespoon smooth peanut butter | 1 | tbsp | peanut butter
+1 400ml can coconut milk | 1 | tin | coconut milk
+1 tin chickpeas, drained and rinsed | 1 | tin | chickpea
+2 cups cooked chickpeas | 2 | cup | chickpea
+250 g red lentils, rinsed | 250 | g | red lentil
+3 tbsp olive oil, divided | 3 | tbsp | olive oil
+oil, for frying | | | vegetable oil
+2-3 tbsp soy sauce, to taste | 3 | tbsp | soy sauce
+1 tbsp plus 1 tsp fish sauce | 4 | tsp | fish sauce
+500ml hot chicken stock | 500 | ml | chicken stock
+1 vegetable stock cube | 1 | piece | stock cube
+salt and freshly ground black pepper | ask | |
+salt to taste | | | salt
+a pinch of saffron threads | 1 | pinch | saffron
+1 teaspoon ground cumin | 1 | tsp | ground cumin
+½ tsp cayenne pepper (optional) | 1/2 | tsp | cayenne pepper
+2 bay leaves | 2 | piece | bay leaf
+4 cloves | 4 | piece | clove
+1 onion or 2 shallots, sliced | 1 | piece | onion
+1 tbsp gochujang | ask | |
+For the dressing: | ask | |

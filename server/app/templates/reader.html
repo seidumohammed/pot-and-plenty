@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Read ingredients | Pot &amp; Plenty{% endblock %}
+{% block description %}Paste a recipe's ingredients and see each amount, food and weight.{% endblock %}
+{% block main %}
+<h1>Paste a recipe's ingredients</h1>
+<p class="lead">Each line is split into an amount, a food and a weight. If a line is not clear, it is marked for you to check.</p>
+
+<div class="desk">
+  <form class="panel" method="post" action="{{ url_for('reader.read') }}#result" novalidate>
+    {{ form.hidden_tag() }}
+    {{ form.lines.label }}
+    {{ form.lines(rows=12, spellcheck="false", required=True,
+        **({"aria-describedby": "lines-error", "aria-invalid": "true"} if form.lines.errors else {})) }}
+    {% if form.lines.errors %}
+    <p class="error" id="lines-error">{{ form.lines.errors[0] }}</p>
+    {% endif %}
+    <fieldset>
+      <legend>{{ form.system.label.text }}</legend>
+      {% for option in form.system %}
+      <label class="choice">{{ option }} {{ option.label.text }}</label>
+      {% endfor %}
+    </fieldset>
+    <button type="submit">Read ingredients</button>
+  </form>
+
+  <section id="result" aria-labelledby="result-title">
+    <h2 id="result-title">What we read</h2>
+    {% if rows %}
+    <p class="count">
+      {{ counts.read }} read{% if counts.ask %}, <strong>{{ counts.ask }} to check</strong>{% endif %}.
+      Open a line to see how it was worked out.
+    </p>
+    <ul class="lines">
+      {% for row in rows %}
+      {% set r = row.reading %}
+      {% if r.status == "heading" %}
+      <li class="heading">{{ r.text }}</li>
+      {% elif r.status == "ask" %}
+      <li class="ask">
+        <span class="tag">Check</span>
+        <span class="words">{{ r.text }}</span>
+        <span class="why">{{ r.question }}</span>
+      </li>
+      {% else %}
+      <li>
+        <details>
+          <summary>
+            <span class="amount">{{ row.amount }}</span>
+            <span class="food">{{ r.food.name }}</span>
+            <span class="grams">{{ row.grams }}</span>
+          </summary>
+          <dl>
+            <div><dt>You wrote</dt><dd>{{ r.text }}</dd></div>
+            {% if r.note %}<div><dt>Note</dt><dd>{{ r.note }}</dd></div>{% endif %}
+            <div><dt>Weight</dt><dd>
+              {%- if row.weight and row.weight.exact and r.unit in ("g", "kg") -%}
+              As written
+              {%- elif row.weight -%}
+              {{ row.weight.sum }}{% if not row.weight.exact %} (typical weight){% endif %}
+              {%- elif r.amount is none -%}
+              No amount given
+              {%- else -%}
+              Not known, so it stays as {{ row.amount }}
+              {%- endif -%}
+            </dd></div>
+            <div><dt>Found under</dt><dd>{{ r.food.aisle }}</dd></div>
+          </dl>
+        </details>
+      </li>
+      {% endif %}
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">Press <b>Read ingredients</b> to try the example, or paste your own.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
