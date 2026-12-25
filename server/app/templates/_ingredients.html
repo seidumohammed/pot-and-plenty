@@ -29,6 +29,11 @@
   {% endif %}
   {% endfor %}
 </ul>
+<div class="copying">
+  <button class="plain" type="button" data-copy="{{ items|map(attribute='line')|join('\n') }}">Copy ingredients</button>
+  <span id="copied" role="status"></span>
+  <textarea id="copy-text" rows="8" aria-label="Ingredients to copy" readonly hidden></textarea>
+</div>
 {% if serves != recipe.servings %}
 <p class="aside">Written for {{ recipe.servings }}. Cooking times and pan sizes may need to change too.
   <a href="{{ url_for('recipes.show', slug=recipe.slug) }}">Back to {{ recipe.servings }}</a></p>

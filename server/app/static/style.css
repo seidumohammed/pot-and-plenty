@@ -254,6 +254,8 @@ a.tag { display: inline-block; color: var(--ink); }
 }
 .button:hover { background: var(--ink); }
 .plan { margin: 0 0 1rem; }
+.copying { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1rem; }
+@media (scripting: none) { .copying { display: none; } }
 
 .aisle { margin-bottom: 2rem; break-inside: avoid-column; }
 .aisle summary { grid-template-columns: 1fr minmax(0, auto) 1rem; }

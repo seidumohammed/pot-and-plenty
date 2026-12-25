@@ -46,6 +46,15 @@ class Item:
     # True when the amount could not be changed with the others.
     unchanged: bool = False
 
+    @property
+    def line(self):
+        """The same words on one line, to copy and paste."""
+        if not self.amount:
+            extra = " (amount not changed)" if self.unchanged else ""
+            return self.text + extra
+        words = f"{self.amount} {self.name}"
+        return f"{words}, {self.note}" if self.note else words
+
 
 def scale(reading, factor):
     """Multiply the amount in a reading. The result stays exact."""

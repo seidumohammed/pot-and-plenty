@@ -12,6 +12,7 @@ Accounts are not open to the public yet. The work left before that is in [PLAN.m
 
 - 40 original recipes, with search by dish, cuisine or ingredient. "Eggplant" finds aubergine
 - Change how many people are eating, and every amount changes with it
+- Copy a recipe's ingredients with one click, for the number of people on show
 - A week plan. Choose meals for each day and say how many people are eating
 - One shopping list for the week, in the order of a shop. "2 onions", "half an onion" and "220 g onions" become one line
 - The sum behind every line: which meals need it, what was converted and how it was rounded
