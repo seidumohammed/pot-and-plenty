@@ -12,7 +12,7 @@
 <p><a href="{{ url_for('household.show') }}">Go to your household</a></p>
 {% else %}
 <h1>Join {{ household.name }}?</h1>
-<p class="lead">Your own recipes come with you, and everyone there will see them. {{ current_user.household.name }} will be closed.</p>
+<p class="lead">Your own recipes and planned meals come with you, and everyone there will see them. {{ current_user.household.name }} will be closed.</p>
 <form method="post">
   {{ token() }}
   <button type="submit">Join household</button>

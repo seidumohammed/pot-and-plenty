@@ -11,7 +11,7 @@ from flask import abort, current_app, redirect, request, url_for
 from flask_login import current_user
 from sqlalchemy import or_, select
 
-from .models import Recipe
+from .models import PlannedMeal, Recipe
 
 
 def members_only(view):
@@ -59,4 +59,11 @@ def own_recipes():
         raise PermissionError("Sign in before asking for own recipes.")
     return select(Recipe).where(
         Recipe.household_id == current_user.household_id
+    )
+
+
+def own_meals():
+    """Select only meals that this household planned."""
+    return select(PlannedMeal).where(
+        PlannedMeal.household_id == current_user.household_id
     )

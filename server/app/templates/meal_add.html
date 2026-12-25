@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "_form.html" import row %}
+{% block title %}Plan a meal | Pot &amp; Plenty{% endblock %}
+{% block main %}
+<h1>Plan a meal</h1>
+<form class="panel narrow" method="post" action="{{ url_for('week.add') }}" novalidate>
+  {{ form.hidden_tag() }}
+  {{ row(form.recipe) }}
+  {{ row(form.day, type="date") }}
+  {{ row(form.people, type="number", min=1, max=50) }}
+  <button type="submit">Add to the week</button>
+  <a class="cancel" href="{{ url_for('week.show', day=form.day.data) }}">Cancel</a>
+</form>
+{% endblock %}

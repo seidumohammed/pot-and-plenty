@@ -4,14 +4,17 @@ A meal planner that turns a week of recipes into one shopping list. You choose m
 
 **Live site:** https://pot-and-plenty.onrender.com. It sleeps when nobody uses it, so the first page can take up to a minute.
 
-It is a portfolio project. The households are made up.
+Accounts are not open to the public yet. The work left before that is in [PLAN.md](PLAN.md).
 
-**Status:** stages 1 to 3 of 7 are built: the ingredient reader, the recipes, and accounts with households. The week plan and the shopping list come later. See [PLAN.md](PLAN.md). How it was put online is in [docs/go-live.md](docs/go-live.md).
+**Status:** stages 1 to 4 of 8 are built: the ingredient reader, the recipes, accounts with households, and the week plan with its shopping list. Opening accounts to the public comes next. See [PLAN.md](PLAN.md). How it was put online is in [docs/go-live.md](docs/go-live.md).
 
 ## What works now
 
 - 40 original recipes, with search by dish, cuisine or ingredient. "Eggplant" finds aubergine
 - Change how many people are eating, and every amount changes with it
+- A week plan. Choose meals for each day and say how many people are eating
+- One shopping list for the week, in the order of a shop. "2 onions", "half an onion" and "220 g onions" become one line
+- The sum behind every line: which meals need it, what was converted and how it was rounded
 - Accounts and households. The recipes you add are seen only by the people you share a household with
 - Invitation links that work once, for seven days
 - Add, correct and delete your household's recipes, or copy a sample and change it
@@ -31,7 +34,7 @@ It read 100 of 100 locked test lines correctly. [docs/accuracy.md](docs/accuracy
 
 | Folder | What is in it |
 |---|---|
-| `server/kitchen` | The reader, units, foods and weights. It does not use Flask |
+| `server/kitchen` | The reader, units, foods, weights and the adding-up rules (`basket.py`). It does not use Flask |
 | `server/app` | The Flask app: pages, forms, search, tables, and the rules for who sees what (`access.py`) |
 | `server/migrations` | Changes to the database tables, in order |
 | `server/seed` | The 40 recipes and the script that loads them |

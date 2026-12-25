@@ -2,7 +2,7 @@
 {% block title %}Delete {{ recipe.title }} | Pot &amp; Plenty{% endblock %}
 {% block main %}
 <h1>Delete {{ recipe.title }}?</h1>
-<p class="lead">This cannot be undone.</p>
+<p class="lead">This cannot be undone. Meals already planned keep their ingredients.</p>
 <form method="post">
   {{ form.hidden_tag() }}
   <button type="submit">Delete recipe</button>

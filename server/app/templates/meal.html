@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_form.html" import row, token %}
+{% block title %}Change {{ meal.title }} | Pot &amp; Plenty{% endblock %}
+{% block main %}
+<h1>{{ meal.title }}</h1>
+<form class="panel narrow" method="post" novalidate>
+  {{ form.hidden_tag() }}
+  {{ row(form.day, type="date") }}
+  {{ row(form.people, type="number", min=1, max=50) }}
+  <button type="submit">Save</button>
+  <a class="cancel" href="{{ url_for('week.show', day=meal.day) }}">Cancel</a>
+</form>
+<form method="post" action="{{ url_for('week.remove', number=meal.id) }}">
+  {{ token() }}
+  <button class="plain" type="submit">Take it off the plan</button>
+</form>
+{% endblock %}

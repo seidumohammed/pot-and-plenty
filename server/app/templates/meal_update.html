@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "_form.html" import token %}
+{% block title %}Update planned meals | Pot &amp; Plenty{% endblock %}
+{% block main %}
+<h1>Update the planned meals too?</h1>
+<p class="lead">{{ recipe.title }} has changed since you planned it for {% for meal in meals %}{% if not loop.first %}{{ " and " if loop.last else ", " }}{% endif %}{{ meal.day.strftime("%A") }} {{ meal.day.day }} {{ meal.day.strftime("%B") }}{% endfor %}. Updating changes the shopping list.</p>
+<form method="post">
+  {{ token() }}
+  <button type="submit">Update {{ "it" if meals|length == 1 else "them" }}</button>
+  <a class="cancel" href="{{ url_for('recipes.show', slug=recipe.slug) }}">Leave as planned</a>
+</form>
+{% endblock %}

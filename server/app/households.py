@@ -10,7 +10,14 @@ from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import delete, func, select, update
 
-from .models import Household, Invitation, Member, Recipe, SignInAttempt
+from .models import (
+    Household,
+    Invitation,
+    Member,
+    PlannedMeal,
+    Recipe,
+    SignInAttempt,
+)
 
 INVITATION_DAYS = 7
 MOST_INVITATIONS = 10
@@ -22,7 +29,8 @@ def _hash(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
 
-def _lock(db, *ids):
+def lock(db, *ids):
+    """Make other changes to these households wait."""
     query = select(Household).where(Household.id.in_(ids))
     db.scalars(query.order_by(Household.id).with_for_update()).all()
 
@@ -69,7 +77,7 @@ def open_invitations(db, household_id):
 
 def invite(db, household_id):
     """Make an invitation. Return its secret, or None if too many."""
-    _lock(db, household_id)
+    lock(db, household_id)
     if len(open_invitations(db, household_id)) >= MOST_INVITATIONS:
         return None
     token = secrets.token_urlsafe(32)
@@ -106,7 +114,7 @@ def is_alone(db, member):
 def join(db, token, member):
     """Use an invitation for a new or existing member.
 
-    Someone who is alone in a household brings their recipes along.
+    Someone who is alone in a household brings recipes and plans along.
     Someone who shares a household has to leave it first. Returns
     whether they joined.
     """
@@ -116,7 +124,7 @@ def join(db, token, member):
     old_id, new_id = member.household_id, invitation.household_id
     if old_id == new_id:
         return False
-    _lock(db, *(i for i in (old_id, new_id) if i))
+    lock(db, *(i for i in (old_id, new_id) if i))
     # Look again. Somebody may have used the link while we waited.
     invitation = find_invitation(db, token, lock=True)
     if invitation is None or (old_id and not is_alone(db, member)):
@@ -127,11 +135,12 @@ def join(db, token, member):
     db.add(member)
     db.flush()
     if old_id:
-        db.execute(
-            update(Recipe)
-            .where(Recipe.household_id == old_id)
-            .values(household_id=new_id)
-        )
+        for table in (Recipe, PlannedMeal):
+            db.execute(
+                update(table)
+                .where(table.household_id == old_id)
+                .values(household_id=new_id)
+            )
         db.execute(delete(Household).where(Household.id == old_id))
     db.commit()
     return True
@@ -162,7 +171,7 @@ def send_away(db, member):
     Returns whether it happened. An owner cannot be moved out.
     """
     old_id = member.household_id
-    _lock(db, old_id)
+    lock(db, old_id)
     # Look again. Things may have changed while we waited.
     db.refresh(member)
     if member.household_id != old_id or member.is_owner:
@@ -180,7 +189,7 @@ def send_away(db, member):
 
 def hand_over(db, owner, member):
     """Make another member the owner. Return whether it happened."""
-    _lock(db, owner.household_id)
+    lock(db, owner.household_id)
     db.refresh(owner)
     db.refresh(member)
     if not owner.is_owner or member.household_id != owner.household_id:

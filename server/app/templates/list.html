@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from "_week.html" import changed, dates, weeks %}
+{% block title %}Shopping list | Pot &amp; Plenty{% endblock %}
+{% macro line_row(line) %}
+<li>
+  <details>
+    <summary>
+      <span class="food">{{ line.name }}</span>
+      <span class="amount">{{ line.words or "some" }}{% if line.totals and line.unmeasured %} or more{% endif %}</span>
+    </summary>
+    <div class="sum">
+      {% for total in line.totals %}
+      <dl>
+        {% for share in total.shares %}
+        <div><dt>{{ share.meal }}{% if share.how %}<small>{{ share.how }}</small>{% endif %}</dt><dd>{{ share.words }}</dd></div>
+        {% endfor %}
+        {% if total.shares|length > 1 or total.rounded %}
+        <div class="total"><dt>{% if total.rounded %}Rounded up from {{ total.need_words }}{% else %}Total{% endif %}</dt><dd>{{ total.words }}</dd></div>
+        {% endif %}
+      </dl>
+      {% endfor %}
+      {% if line.unmeasured %}
+      <dl>
+        {% for share in line.unmeasured %}
+        <div><dt>{{ share.meal }}<small>{{ share.asked }}</small></dt><dd>No amount given</dd></div>
+        {% endfor %}
+      </dl>
+      {% endif %}
+      {% if line.about %}<p>"About" means a typical weight was used.</p>{% endif %}
+    </div>
+  </details>
+</li>
+{% endmacro %}
+{% block main %}
+<h1>Shopping list</h1>
+<p class="lead tight">{{ dates(days) }}. {{ meals|length }} meal{{ "" if meals|length == 1 else "s" }}, {{ basket.lines|length }} thing{{ "" if basket.lines|length == 1 else "s" }} to buy.</p>
+{{ weeks("week.shopping", before, after, days, today) }}
+{% if not meals %}
+<p>Nothing is planned for this week. <a href="{{ url_for('week.show', day=days[0]) }}">Plan some meals</a> and the list writes itself.</p>
+{% else %}
+{% for meal in meals if meal.is_outdated and meal.day >= today %}
+<p>{{ meal.day.strftime("%A") }}: {{ meal.title }} {{ changed(meal, today) }}</p>
+{% endfor %}
+{% if basket.unclear %}
+<section class="aisle">
+  <h2>Check these</h2>
+  <p>We could not read these lines, so they are not added up. Settle them in the recipe, then update the meal.</p>
+  <ul class="lines">
+    {% for share in basket.unclear %}
+    <li class="unread"><b>{{ share.asked }}</b><small>{{ share.meal }}</small></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% if basket.lines %}<p class="count">Open a line to see the sum behind it.</p>{% endif %}
+<div class="shop">
+{% for aisle, lines in basket.aisles %}
+<section class="aisle">
+  <h2>{{ aisle }}</h2>
+  <ul class="lines">{% for line in lines %}{{ line_row(line) }}{% endfor %}</ul>
+</section>
+{% endfor %}
+</div>
+{% if basket.at_home %}
+<p class="count">Not on the list, because it comes from your kitchen: {{ basket.at_home|map(attribute="name")|join(", ") }}.</p>
+{% endif %}
+{% endif %}
+{% endblock %}

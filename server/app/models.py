@@ -1,7 +1,7 @@
 """The database tables."""
 
 import secrets
-from datetime import datetime
+from datetime import date, datetime
 from fractions import Fraction
 
 from flask_login import UserMixin
@@ -172,28 +172,10 @@ class Recipe(Base):
         return [s.strip() for s in self.method.splitlines() if s.strip()]
 
 
-class IngredientLine(Base):
-    """One line as it was typed, beside what we understood."""
-
-    __tablename__ = "ingredient_line"
-    __table_args__ = (
-        # Checked at the end, so lines can swap places in one save.
-        UniqueConstraint(
-            "recipe_id",
-            "position",
-            name="line_position",
-            deferrable=True,
-            initially="DEFERRED",
-        ),
-        CheckConstraint(
-            "status IN ('read', 'ask', 'heading', 'kept')", "status_known"
-        ),
-    )
+class LineColumns:
+    """A line as it was typed, beside what we understood."""
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    recipe_id: Mapped[int] = mapped_column(
-        ForeignKey("recipe.id", ondelete="CASCADE")
-    )
     position: Mapped[int]
     text: Mapped[str] = mapped_column(String(200))
     status: Mapped[str] = mapped_column(String(10))
@@ -204,7 +186,6 @@ class IngredientLine(Base):
     pack_amount: Mapped[Fraction | None] = mapped_column(ExactNumber)
     pack_unit: Mapped[str] = mapped_column(String(20))
     question: Mapped[str] = mapped_column(String(200))
-    recipe: Mapped[Recipe] = relationship(back_populates="lines")
 
     def store(self, reading):
         """Copy a Reading into this row."""
@@ -235,3 +216,78 @@ class IngredientLine(Base):
             pack=pack,
             question=self.question,
         )
+
+
+class IngredientLine(LineColumns, Base):
+    """One line of a recipe."""
+
+    __tablename__ = "ingredient_line"
+    __table_args__ = (
+        # Checked at the end, so lines can swap places in one save.
+        UniqueConstraint(
+            "recipe_id",
+            "position",
+            name="line_position",
+            deferrable=True,
+            initially="DEFERRED",
+        ),
+        CheckConstraint(
+            "status IN ('read', 'ask', 'heading', 'kept')", "status_known"
+        ),
+    )
+
+    recipe_id: Mapped[int] = mapped_column(
+        ForeignKey("recipe.id", ondelete="CASCADE")
+    )
+    recipe: Mapped[Recipe] = relationship(back_populates="lines")
+
+
+class PlannedMeal(Base):
+    """A recipe on a day, with its own copy of the ingredients.
+
+    Changing the recipe later does not change a week that is already
+    planned, unless the person says so.
+    """
+
+    __tablename__ = "planned_meal"
+    __table_args__ = (
+        CheckConstraint("people BETWEEN 1 AND 50", "people_sensible"),
+        Index("planned_week", "household_id", "day"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    household_id: Mapped[int] = mapped_column(
+        ForeignKey("household.id", ondelete="CASCADE")
+    )
+    day: Mapped[date]
+    people: Mapped[int]
+    # Empty when the recipe has been deleted. The meal stays.
+    recipe_id: Mapped[int | None] = mapped_column(
+        ForeignKey("recipe.id", ondelete="SET NULL"), index=True
+    )
+    # The version that was copied. A higher one means it has changed.
+    recipe_version: Mapped[int]
+    title: Mapped[str] = mapped_column(String(80))
+    servings: Mapped[int]
+    measures: Mapped[str] = mapped_column(String(10))
+    recipe: Mapped[Recipe | None] = relationship()
+    lines: Mapped[list["PlannedLine"]] = relationship(
+        order_by="PlannedLine.position", cascade="all, delete-orphan"
+    )
+
+    @property
+    def is_outdated(self):
+        """Say whether the recipe changed after it was planned."""
+        return bool(self.recipe) and (
+            self.recipe.version != self.recipe_version
+        )
+
+
+class PlannedLine(LineColumns, Base):
+    """One line of a planned meal."""
+
+    __tablename__ = "planned_line"
+
+    meal_id: Mapped[int] = mapped_column(
+        ForeignKey("planned_meal.id", ondelete="CASCADE"), index=True
+    )

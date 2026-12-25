@@ -1,16 +1,16 @@
 # Pot & Plenty: meal planner and shopping list
 
-Status: approved on 24 December 2026, with the name Pot & Plenty. Stages 1 to 3 are built. The site has been live since 25 December 2026 at https://pot-and-plenty.onrender.com. Stage 4 has not started.
+Status: approved on 24 December 2026, with the name Pot & Plenty. Stages 1 to 4 are built. The site has been live since 25 December 2026 at https://pot-and-plenty.onrender.com. On 25 December 2026 the goal changed: this is now a real app for the public, without a demo. Stage 5 has not started.
 
 Pot & Plenty helps a household decide what to cook and what to buy. You choose meals for the week and say how many people are eating. The app adjusts each recipe, adds up the ingredients, takes away what is already at home and gives you one shopping list.
 
-The recipes are written for this project and the households are made up.
+The sample recipes are written for this app.
 
 ## Who uses it
 
 | Person | What they do | How they get in |
 |---|---|---|
-| Visitor | Tries the app with a ready-made week | One click, no account |
+| Visitor | Reads the sample recipes and tries the ingredient reader | No account |
 | Household member | Adds recipes, plans meals, updates the cupboard, shops from the list | Account |
 | Household owner | Everything a member does, plus inviting and removing people | Account |
 
@@ -150,11 +150,12 @@ Each stage ends with passing tests, a browser check at desktop and phone size, a
 | 2. Recipes and go live | Recipe pages, adding and correcting a recipe, changing servings, search, first live version | Flask structure, forms, database design, deployment |
 | 3. Accounts and households | Sign-up, sign-in, invitations, private data | Security and data separation |
 | 4. Week plan and list | Weekly calendar, one combined list, an explanation for each line | The hardest logic in the project |
-| 5. In the shop | Ticking, offline use, two people at once, changes after buying | Offline design and conflict handling |
-| 6. Cupboard and suggestions | What is at home, "use soon", ranked meal ideas | Ranking and SQL |
-| 7. Finish | One-click demo, accessibility, speed and security checks, case study | Running a finished product |
+| 5. Open to the public | Confirming an email address, "forgot password", deleting an account and its data, a privacy page, limits on sign-ups, backups and error alerts | Looking after real users and their data |
+| 6. In the shop | Ticking, offline use, two people at once, changes after buying | Offline design and conflict handling |
+| 7. Cupboard and suggestions | What is at home, "use soon", ranked meal ideas | Ranking and SQL |
+| 8. Finish | Accessibility, speed and security checks, case study | Running a finished product |
 
-The site goes live after stage 2, so there is something to show early. Until accounts exist, visitors to the live site can browse recipes, change servings and try the ingredient reader, but nothing they type is saved. Adding and correcting recipes works only on our own computer at that point.
+The site has been online since stage 2. Until stage 5 is finished, accounts stay closed there: visitors can browse recipes, change servings and try the ingredient reader, but nothing they type is saved.
 
 ## Rules that hold in every stage
 
@@ -165,13 +166,18 @@ The site goes live after stage 2, so there is something to show early. Until acc
 - Recipe length and the number of lines are limited, so one paste cannot slow the site.
 - The app never says a meal is safe for someone with an allergy. Each recipe tells people to check the packet.
 
-## Public demo
+## Opening to the public
 
-- One click opens a private copy of a made-up household, with a planned week and a part-full cupboard.
-- Each visitor has their own copy, so nobody can spoil it for the next person.
-- Copies stop working after 24 hours and are deleted the next time a demo starts.
-- The demo asks for no name or email address, and tells visitors not to type personal details.
-- New accounts are closed on the public site. Employers see sign-up in the case study and tests.
+Accounts open only when all of this works:
+
+- People confirm their email address, and can set a new password if they forget it.
+- Anyone can delete their account. If nobody else is in the household, its recipes and plans go too.
+- A privacy page says what is stored, why, where, and how to have it removed.
+- Sign-ups and emails are limited, so nobody can flood the site or use it to send unwanted mail.
+- The database has a backup that has been restored once as a test.
+- The owner of the site is told when something breaks.
+
+This needs an email service. A web address of our own and a server that does not sleep are worth paying for once people rely on it.
 
 ## Design
 
@@ -245,7 +251,7 @@ Recipes can be pasted as text. Fetching any web address would bring security ris
 
 ## Sample data
 
-About 40 recipes written for this project, 280 common foods, and a made-up household with a planned week. Recipes come from several cuisines. No recipe is copied from a book or website.
+About 40 recipes written for this project, 280 common foods. Recipes come from several cuisines. No recipe is copied from a book or website.
 
 ## Decisions for you
 

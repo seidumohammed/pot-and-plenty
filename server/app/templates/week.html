@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_week.html" import changed, dates, weeks %}
+{% block title %}Week plan | Pot &amp; Plenty{% endblock %}
+{% block main %}
+<h1>{{ "This week" if today in days else "Week plan" }}</h1>
+<p class="lead tight">{{ dates(days) }}</p>
+{{ weeks("week.show", before, after, days, today) }}
+<ol class="week">
+  {% for day in days %}
+  <li{% if day == today %} class="today"{% endif %}>
+    <h2>{{ day.strftime("%a") }} {{ day.day }}{% if day == today %} <small>Today</small>{% endif %}</h2>
+    {% for meal in meals[day] %}
+    <div class="meal">
+      {% if meal.recipe %}<a href="{{ url_for('recipes.show', slug=meal.recipe.slug, serves=meal.people) }}">{{ meal.title }}</a>{% else %}<b>{{ meal.title }}</b>{% endif %}
+      <p>For {{ meal.people }}. <a href="{{ url_for('week.meal', number=meal.id) }}" aria-label="Change {{ meal.title }} on {{ day.strftime('%A') }}">Change</a></p>
+      {{ changed(meal, today) }}
+    </div>
+    {% endfor %}
+    <a class="add" href="{{ url_for('week.add', day=day) }}" aria-label="Add a meal on {{ day.strftime('%A') }}">+ Add</a>
+  </li>
+  {% endfor %}
+</ol>
+<p><a class="button" href="{{ url_for('week.shopping', day=days[0]) }}">See the shopping list</a></p>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% macro dates(days) %}{{ days[0].day }}{% if days[0].month != days[6].month %} {{ days[0].strftime("%B") }}{% endif %} to {{ days[6].day }} {{ days[6].strftime("%B %Y") }}{% endmacro %}
+{% macro weeks(endpoint, before, after, days, today) %}
+<nav class="weeks" aria-label="Weeks">
+  <a href="{{ url_for(endpoint, day=before) }}">Week before</a>
+  {% if today not in days %}<a href="{{ url_for(endpoint) }}">This week</a>{% endif %}
+  <a href="{{ url_for(endpoint, day=after) }}">Week after</a>
+</nav>
+{% endmacro %}
+{% macro changed(meal, today) %}{% if meal.is_outdated and meal.day >= today %}<a class="tag" href="{{ url_for('week.update', slug=meal.recipe.slug) }}">Recipe changed</a>{% endif %}{% endmacro %}

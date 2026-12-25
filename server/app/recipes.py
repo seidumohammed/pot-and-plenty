@@ -34,7 +34,7 @@ from kitchen.reader import ASK, LONGEST_LINE, read_as_own, read_line
 from kitchen.scale import show as show_item
 from kitchen.units import METRIC, US
 
-from . import saving
+from . import planning, saving
 from .access import members_only, own_recipes, visible_recipes
 from .db import session
 from .models import Recipe
@@ -177,6 +177,8 @@ def _after_saving(recipe):
     if any(line.status == ASK for line in recipe.lines):
         return redirect(url_for(".check", slug=recipe.slug), 303)
     flash("Recipe saved.")
+    if planning.outdated(session(), recipe):
+        return redirect(url_for("week.update", slug=recipe.slug), 303)
     return redirect(url_for(".show", slug=recipe.slug), 303)
 
 
@@ -261,7 +263,7 @@ def check(slug):
 @bp.route("/recipes/<slug>/delete", methods=["GET", "POST"])
 @members_only
 def delete(slug):
-    """Ask first, then delete a recipe for good."""
+    """Ask first, then delete a recipe. Planned meals stay."""
     recipe = _get_recipe(slug, own_recipes())
     form = FlaskForm()
     if form.validate_on_submit():

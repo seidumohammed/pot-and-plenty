@@ -12,6 +12,9 @@
   <p role="status">Serves <b>{{ serves }}</b></p>
   {{ step("more", serves + 1, "+", "One person more") }}
 </div>
+{% if current_user.is_authenticated %}
+<p class="plan"><a href="{{ url_for('week.add', recipe=recipe.slug, people=serves) }}">Plan this for {{ serves }}</a></p>
+{% endif %}
 <ul class="items">
   {% for item in items %}
   {% if item.status == "heading" %}

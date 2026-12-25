@@ -36,7 +36,7 @@ def create_app(config=None):
     app.config.update(
         SECRET_KEY=os.environ.get("SECRET_KEY"),
         DATABASE_URL=os.environ.get("DATABASE_URL"),
-        # Off unless asked for. The public site keeps accounts closed.
+        # Off unless asked for. PLAN.md says what must come first.
         ALLOW_ACCOUNTS=os.environ.get("ALLOW_ACCOUNTS") == "1",
         # A pasted recipe is small. Anything bigger is refused.
         MAX_CONTENT_LENGTH=64 * 1024,
@@ -62,12 +62,13 @@ def create_app(config=None):
     # Read the food list now, so a mistake in it stops the app at once.
     load_foods()
 
-    from . import accounts, household, reader, recipes
+    from . import accounts, household, reader, recipes, week
 
     accounts.login_manager.init_app(app)
     app.before_request(_refuse_empty_bytes)
     app.register_blueprint(accounts.bp)
     app.register_blueprint(household.bp)
+    app.register_blueprint(week.bp)
     app.register_blueprint(recipes.bp)
     app.register_blueprint(reader.bp)
     app.add_url_rule("/healthz", view_func=_healthy)
@@ -115,7 +116,7 @@ def _changed_meanwhile(error):
     return render_template(
         "message.html",
         title="Somebody changed this at the same moment",
-        message="Nothing was saved. Open the recipe again and check it.",
+        message="Nothing was saved. Open the page again and check it.",
     ), 409
 
 
