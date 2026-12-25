@@ -2,9 +2,11 @@
 
 A meal planner that turns a week of recipes into one shopping list. You choose meals and say how many people are eating. The app adds up the ingredients and takes away what is already at home.
 
+**Live site:** https://pot-and-plenty.onrender.com. It sleeps when nobody uses it, so the first page can take up to a minute.
+
 It is a portfolio project. The households are made up.
 
-**Status:** stages 1 and 2 of 7 are built: the ingredient reader and the recipes. Accounts, the week plan and the shopping list come later. See [PLAN.md](PLAN.md). The site is not online yet. The steps are in [docs/go-live.md](docs/go-live.md).
+**Status:** stages 1 and 2 of 7 are built: the ingredient reader and the recipes. Accounts, the week plan and the shopping list come later. See [PLAN.md](PLAN.md). How it was put online is in [docs/go-live.md](docs/go-live.md).
 
 ## What works now
 

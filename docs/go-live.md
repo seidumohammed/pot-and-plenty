@@ -1,6 +1,6 @@
 # Putting the site online
 
-The code is on GitHub. The database and the live site are not set up yet. They need a Neon account and a Render account, and the free plans are enough.
+The site went live on 25 December 2026 at https://pot-and-plenty.onrender.com. The code is on GitHub, the database is on Neon and the site runs on Render, all on free plans. These are the steps that were used.
 
 This computer has no Docker, so the live image has never been built here. A check on GitHub called `live-image` builds it, starts it and opens the pages. It passed on 25 December 2026.
 

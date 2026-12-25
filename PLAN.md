@@ -1,6 +1,6 @@
 # Pot & Plenty: meal planner and shopping list
 
-Status: approved on 24 December 2026, with the name Pot & Plenty. Stages 1 and 2 are built. The site is not online yet, because that needs your own accounts. Stage 3 has not started.
+Status: approved on 24 December 2026, with the name Pot & Plenty. Stages 1 and 2 are built. The site has been live since 25 December 2026 at https://pot-and-plenty.onrender.com. Stage 3 has not started.
 
 Pot & Plenty helps a household decide what to cook and what to buy. You choose meals for the week and say how many people are eating. The app adjusts each recipe, adds up the ingredients, takes away what is already at home and gives you one shopping list.
 
